@@ -181,10 +181,10 @@
         /* --- TACTICAL GLASS CARDS --- */
         .platform-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
             width: 100%;
-            max-width: 960px;
+            max-width: 600px;
         }
 
         .platform-card {
@@ -567,18 +567,14 @@
                     <b>Play Online</b>
                     <span>Launch Web App</span>
                 </a>
-                <a href="downloads/dreamhunter-windows.zip" class="platform-card">
-                    <b>Windows</b>
-                    <span>v1.0.5 • .ZIP</span>
-                </a>
-                <div class="platform-card dropdown">
-                    <b>Linux</b>
-                    <span>Select Format</span>
-                    <div class="dropdown-content">
-                        <a href="downloads/dreamhunter-x86_64.AppImage">AppImage (Universal)</a>
-                        <a href="downloads/dreamhunter_amd64.deb">DEB (Debian/Ubuntu)</a>
-                        <a href="downloads/dreamhunter.rpm">RPM (Fedora/RHEL)</a>
-                    </div>
+            </div>
+
+            <div style="margin-top: 48px; font-size: 0.75rem; color: var(--text-dim); text-align: center;">
+                <p>Looking for desktop versions? These are no longer updated but still available:</p>
+                <div style="display: flex; gap: 16px; justify-content: center; margin-top: 12px; font-weight: bold;">
+                    <a href="downloads/dreamhunter-windows.zip" style="color: var(--primary); text-decoration: none; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Windows .ZIP</a>
+                    <a href="downloads/dreamhunter-x86_64.AppImage" style="color: var(--primary); text-decoration: none; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Linux AppImage</a>
+                    <a href="downloads/dreamhunter_amd64.deb" style="color: var(--primary); text-decoration: none; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Linux DEB</a>
                 </div>
             </div>
         </section>
