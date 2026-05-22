@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamHunter | RymeCo</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="DreamHunter | Conquer your dream">
+    <meta name="description" content="A tactical adventure by RymeCo. Conquer your dreams in this modern RPG experience.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rymeco.github.io/DreamHunter/">
+    <meta property="og:title" content="DreamHunter | Conquer your dream">
+    <meta property="og:description" content="A tactical adventure by RymeCo. Conquer your dreams in this modern RPG experience.">
+    <meta property="og:image" content="https://rymeco.github.io/DreamHunter/assets/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://rymeco.github.io/DreamHunter/">
+    <meta property="twitter:title" content="DreamHunter | Conquer your dream">
+    <meta property="twitter:description" content="A tactical adventure by RymeCo. Conquer your dreams in this modern RPG experience.">
+    <meta property="twitter:image" content="https://rymeco.github.io/DreamHunter/assets/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c4dff; /* deepPurpleAccent */
+            --primary-rgb: 124, 77, 255;
+            --secondary: #ff5252; /* redAccent */
+            --bg: #0d0d0d;
+            --surface: #141414;
+            --text: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --vignette: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                var(--vignette),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
+                radial-gradient(circle at 50% 10%, rgba(var(--primary-rgb), 0.1) 0%, transparent 60%);
+            background-blend-mode: normal, overlay, normal;
+            color: var(--text);
+            font-family: 'Quicksand', sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 32px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- TACTICAL NAV BAR --- */
+        header {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .brand:hover {
+            opacity: 1;
+        }
+
+        .brand img {
+            height: 91px; /* 30% bigger than 70px */
+            width: auto;
+            filter: grayscale(1) brightness(2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            text-shadow: 0 0 10px rgba(var(--primary-rgb), 0.5);
+        }
+
+        /* --- ATMOSPHERIC HERO SECTION --- */
+        .hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 2;
+            padding: 40px 0;
+        }
+
+        .hero-logo {
+            width: clamp(240px, 26vh, 480px); /* Another 20% bigger */
+            height: auto;
+            margin-bottom: 32px;
+            /* Double-tier purple glow for edge visibility */
+            filter: drop-shadow(0 0 15px rgba(var(--primary-rgb), 0.8)) 
+                    drop-shadow(0 0 40px rgba(var(--primary-rgb), 0.4));
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { 
+                transform: scale(1); 
+                filter: drop-shadow(0 0 15px rgba(var(--primary-rgb), 0.8)) 
+                        drop-shadow(0 0 40px rgba(var(--primary-rgb), 0.4)); 
+            }
+            50% { 
+                transform: scale(1.02); 
+                filter: drop-shadow(0 0 25px rgba(var(--primary-rgb), 1)) 
+                        drop-shadow(0 0 60px rgba(var(--primary-rgb), 0.6)); 
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(to bottom, #fff 50%, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            max-width: 500px;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 48px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- TACTICAL GLASS CARDS --- */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .platform-card {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .platform-card:hover:not(.disabled) {
+            background: rgba(30, 30, 30, 0.6);
+            border-color: rgba(var(--primary-rgb), 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .platform-card b {
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .platform-card span {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            font-weight: 700;
+        }
+
+        .disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+            filter: grayscale(1);
+        }
+
+        /* Hover Dropdown for Linux Card */
+        .dropdown {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 4px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #141414;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+            width: 180px;
+            z-index: 10;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+        }
+
+        .dropdown-content a {
+            display: block;
+            color: var(--text-dim);
+            padding: 10px 12px;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(var(--primary-rgb), 0.2);
+            color: var(--text);
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+        /* --- TACTICAL DETAILS SLIDER --- */
+        .details-section {
+            width: 100%;
+            padding: 20px 0 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .details-card {
+            width: 100%;
+            height: 160px; /* Increased height */
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Tactical Brackets */
+        .details-card::before, .details-card::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .details-card::before { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+        .details-card::after { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+
+        .slider {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .slide {
+            width: 25%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .slide-tag {
+            font-size: 0.65rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .slide-tag::before, .slide-tag::after {
+            content: '';
+            width: 15px; /* Shorter lines */
+            height: 1px;
+            background: var(--primary);
+            opacity: 0.3;
+        }
+
+        .slide-content {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- TECH ICONS --- */
+        .tech-grid {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tech-icon {
+            height: 32px; /* Increased size */
+            width: auto;
+            filter: brightness(0) invert(1) opacity(0.5);
+            transition: all 0.3s ease;
+        }
+
+        .tech-icon:hover {
+            filter: brightness(1) invert(0) opacity(1);
+            transform: translateY(-2px);
+        }
+
+        /* --- ANIMATION --- */
+        @keyframes slideInfinite {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(0); }
+            25% { transform: translateX(-20%); }
+            45% { transform: translateX(-20%); }
+            50% { transform: translateX(-40%); }
+            70% { transform: translateX(-40%); }
+            75% { transform: translateX(-60%); }
+            95% { transform: translateX(-60%); }
+            100% { transform: translateX(-80%); }
+        }
+
+        .slider { 
+            animation: slideInfinite 20s infinite cubic-bezier(0.65, 0, 0.35, 1); 
+            width: 500%; 
+            display: flex;
+            height: 100%;
+        }
+
+        .slide {
+            width: 20%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* --- MEDIA GALLERY --- */
+        .gallery-section {
+            width: 100%;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .gallery-header {
+            font-size: 0.7rem;
+            font-weight: 900;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .gallery-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            justify-items: center;
+        }
+
+        .gallery-item {
+            aspect-ratio: 9/19;
+            background: #000;
+            border: 4px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(var(--primary-rgb), 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            .platform-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            body { height: auto; overflow-y: auto; }
+            .container { height: auto; }
+            .hero { padding: 80px 0; }
+            .details-card { height: 160px; margin-bottom: 40px; }
+            header { flex-direction: column; gap: 24px; padding: 32px 0; }
+            .nav-links { gap: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 16px; }
+            header { 
+                flex-direction: row; 
+                justify-content: space-between;
+                padding: 12px 0; 
+                align-items: center;
+            }
+            .brand img { height: 40px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 0.6rem; letter-spacing: 1px; }
+
+            .platform-grid { grid-template-columns: 1fr; gap: 8px; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 20px; }
+            .platform-card { padding: 10px 16px; gap: 2px; }
+            .platform-card b { font-size: 0.75rem; letter-spacing: 1px; }
+            .platform-card span { font-size: 0.55rem; }
+
+            .hero { padding: 24px 0; }
+            .hero-logo { width: clamp(160px, 35vw, 200px); margin-bottom: 16px; }
+            .hero h1 { font-size: 2rem; margin-bottom: 4px; }
+            .hero p { font-size: 0.75rem; margin-bottom: 20px; max-width: 280px; }
+
+            .details-card { height: 180px; }
+            .slide { padding: 0 16px; }
+            .slide-tag { font-size: 0.55rem; letter-spacing: 2px; margin-bottom: 8px; }
+            .slide-content { font-size: 0.85rem; }
+            .tech-grid { gap: 16px; }
+            .tech-icon { height: 24px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="brand" id="admin-trigger" style="cursor: pointer;">
+                <img src="assets/by_ryme.png" alt="Ryme">
+            </div>
+            <nav class="nav-links">
+                <a href="mailto:ractenopen@gmail.com" class="nav-email">Contact Us</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <img src="assets/hero_logo.png" alt="DreamHunter Logo" class="hero-logo">
+            <h1>DreamHunter</h1>
+            <p>Conquer your dream</p>
+
+            <div class="platform-grid">
+                <a href="downloads/dreamhunter-release.apk" class="platform-card">
+                    <b>Android</b>
+                    <span>v1.0.5 • .APK</span>
+                </a>
+                <a href="downloads/dreamhunter-release.ipa" class="platform-card">
+                    <b>iOS</b>
+                    <span>v1.0.5 • .IPA (Unsigned)</span>
+                </a>
+                <a href="demo/" class="platform-card">
+                    <b>Play Online</b>
+                    <span>Launch Web App</span>
+                </a>
+                <a href="downloads/dreamhunter-windows.zip" class="platform-card">
+                    <b>Windows</b>
+                    <span>v1.0.5 • .ZIP</span>
+                </a>
+                <div class="platform-card dropdown">
+                    <b>Linux</b>
+                    <span>Select Format</span>
+                    <div class="dropdown-content">
+                        <a href="downloads/dreamhunter-x86_64.AppImage">AppImage (Universal)</a>
+                        <a href="downloads/dreamhunter_amd64.deb">DEB (Debian/Ubuntu)</a>
+                        <a href="downloads/dreamhunter.rpm">RPM (Fedora/RHEL)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <div class="details-card">
+                <div class="slider">
+                    <!-- Slide 1: Compliance -->
+                    <div class="slide">
+                        <div class="slide-tag">In Compliance</div>
+                        <div class="slide-content">Network Management • Database Management • Algorithm Complexity</div>
+                    </div>
+                    <!-- Slide 2: Foundation -->
+                    <div class="slide">
+                        <div class="slide-tag">Foundation</div>
+                        <div class="slide-content">Developed by <b>RymeCO x Royette Andrei C. Telar</b></div>
+                    </div>
+                    <!-- Slide 3: Tech Stack -->
+                    <div class="slide">
+                        <div class="slide-tag">Powered By</div>
+                        <div class="tech-grid">
+                            <img src="https://cdn.simpleicons.org/flutter/02569B" title="Flutter" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/dart/0175C2" title="Dart" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/fastapi/05998B" title="FastAPI" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/firebase/FFCA28" title="Firebase" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/render/46E3B7" title="Render" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/jira/0052CC" title="Jira" class="tech-icon">
+                        </div>
+                    </div>
+                    <!-- Slide 4: Team -->
+                    <div class="slide">
+                        <div class="slide-tag">Lead Developer</div>
+                        <div class="slide-content"><b>Royette Andrei C. Telar</b></div>
+                    </div>
+                    
+                    <!-- DUPLICATE FOR INFINITE LOOP -->
+                    <div class="slide">
+                        <div class="slide-tag">In Compliance</div>
+                        <div class="slide-content">Network Management • Database Management • Algorithm Complexity</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="gallery-header">Intel & Surveillance</div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/ss1.jpg" alt="Gameplay 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/ss2.jpg" alt="Gameplay 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/ss3.jpg" alt="Gameplay 3">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let lastClickTime = 0;
+        const trigger = document.getElementById('admin-trigger');
+
+        trigger.addEventListener('click', () => {
+            const currentTime = new Date().getTime();
+            
+            // Reset if more than 1 second between clicks
+            if (currentTime - lastClickTime > 1000) {
+                clickCount = 0;
+            }
+            
+            clickCount++;
+            lastClickTime = currentTime;
+
+            if (clickCount >= 3) {
+                window.location.href = 'downloads/admin-release.apk';
+                clickCount = 0; // Reset
+            }
+        });
+    </script>
+
+</body>
+</html>
