@@ -15,4 +15,4 @@
 - **[RymeCo](https://rymeco.pages.dev/)**
 
 ## License
-Licensed under **[PolyForm Noncommercial 1.0.0](LICENSE)** — free for non-commercial use. For commercial or monetized use, contact [ractenopen@gmail.com](mailto:ractenopen@gmail.com).
+**[Proprietary](LICENSE)** — Copyright (c) 2026 RymeCo. All rights reserved. Commercial & licensing inquiries: [ractenopen@gmail.com](mailto:ractenopen@gmail.com).
