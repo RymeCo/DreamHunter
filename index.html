@@ -1129,11 +1129,15 @@
             }
 
             async function resolveAsset(filename, releaseData) {
+                const ghAsset = findReleaseAsset(releaseData, filename);
+                if (ghAsset) return ghAsset;
                 const localPath = 'downloads/' + filename;
                 const localHead = await headAsset(localPath);
-                const ghAsset = findReleaseAsset(releaseData, filename);
-                if (localHead) return { url: localPath, size: localHead.size || (ghAsset ? ghAsset.size : null) };
-                return ghAsset;
+                if (localHead) return { url: localPath, size: localHead.size };
+                if (filename === 'dreamhunter-release.apk') {
+                    return { url: 'https://rymeco.github.io/DreamHunter/downloads/' + filename, size: null };
+                }
+                return null;
             }
 
             async function init() {
