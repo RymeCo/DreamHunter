@@ -14,10 +14,23 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#09080f">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DreamHunter by RymeCo">
+    <meta property="og:url" content="https://dreamhunter.pages.dev/privacy">
+    <meta property="og:title" content="Privacy Policy | DreamHunter by RymeCo">
+    <meta property="og:description" content="Privacy Policy and Data Safety disclosures for DreamHunter by RymeCo.">
+    <meta property="og:image" content="https://dreamhunter.pages.dev/assets/logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://dreamhunter.pages.dev/privacy">
+    <meta name="twitter:title" content="Privacy Policy | DreamHunter by RymeCo">
+    <meta name="twitter:description" content="Privacy Policy and Data Safety disclosures for DreamHunter by RymeCo.">
+    <meta name="twitter:image" content="https://dreamhunter.pages.dev/assets/logo.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css?v=20261229b">
+    <link rel="stylesheet" href="assets/site.css?v=20251229c">
 </head>
 <body>
     <header class="site-header">
@@ -48,7 +61,7 @@
             <div class="page-header-block">
                 <div class="page-tag">Legal &amp; Data Safety</div>
                 <h1 class="page-title">Privacy Policy</h1>
-                <p class="page-meta">Effective Date: December 28, 2026 | Developer: RymeCo (DreamHunter)</p>
+                <p class="page-meta">Effective Date: December 28, 2025 | Developer: RymeCo (DreamHunter)</p>
             </div>
 
             <section class="policy-card">
@@ -95,10 +108,11 @@
             </section>
 
             <section class="policy-card">
-                <h2>5. Encryption in Transit &amp; Local Storage</h2>
+                <h2>5. Encryption in Transit, Local Storage &amp; Cookies</h2>
                 <ul>
                     <li><strong>Encryption in Transit:</strong> All communication between DreamHunter and our backend services uses HTTPS/TLS and secure WebSockets (WSS). Cleartext network traffic is disabled.</li>
                     <li><strong>Local Storage:</strong> Offline game progression, preferences, and cached session state are stored locally on your device using integrity signatures to detect unauthorized local modification prior to cloud sync.</li>
+                    <li><strong>Web Cookies:</strong> The DreamHunter website stores a single first-party preference cookie (<code>ryme_consent</code>) to remember your cookie choice. Analytics and advertising cookies are currently inactive. Manage your preference on the <a class="inline-link" href="cookies.html">Cookie Preferences</a> page.</li>
                 </ul>
             </section>
 
@@ -112,8 +126,8 @@
                 <p>
                     Upon deletion, your Firebase Authentication account, Firestore player document, progression/inventory,
                     blocked users list, and leaderboard entries are removed immediately. Anonymized security and moderation
-                    audit logs may be retained for up to <strong>30 days</strong> solely to maintain anti-abuse and
-                    moderation integrity.
+                    audit logs (containing only a one-way SHA-256 hash of the deleted UID and no email address or active
+                    profile record) may be retained as needed solely to maintain anti-abuse and moderation integrity.
                 </p>
                 <div class="policy-actions">
                     <a href="account-deletion.html" class="btn btn-secondary">Account Deletion Instructions</a>
@@ -121,7 +135,51 @@
             </section>
 
             <section class="policy-card">
-                <h2>7. Children's Privacy</h2>
+                <h2>7. EEA &amp; UK Rights (GDPR)</h2>
+                <p>
+                    If you are located in the European Economic Area (EEA) or the United Kingdom, we process your personal
+                    data under the following legal bases in Article 6 of the GDPR:
+                </p>
+                <ul>
+                    <li><strong>Performance of a Contract (Art. 6(1)(b)):</strong> Providing your optional registered account, cloud save synchronization, leaderboards, and chat features.</li>
+                    <li><strong>Legitimate Interests (Art. 6(1)(f)):</strong> Maintaining service stability, preventing abuse, and moderating user-generated chat content.</li>
+                    <li><strong>Consent (Art. 6(1)(a)):</strong> Optional advertising or non-essential cookies when explicitly enabled and accepted via our consent controls (including Google UMP where ads are enabled).</li>
+                </ul>
+                <p>
+                    You have the right to request access, rectification, erasure, restriction of processing, data portability,
+                    to object to processing based on legitimate interests, to withdraw consent at any time, and to lodge a
+                    complaint with your local supervisory authority. International transfers to Firebase and Render infrastructure
+                    (United States / Singapore) rely on standard contractual safeguards provided by our infrastructure vendors.
+                </p>
+            </section>
+
+            <section class="policy-card">
+                <h2>8. California Privacy Rights (CCPA / CPRA)</h2>
+                <p>
+                    If you are a California resident, the California Consumer Privacy Act (as amended by the CPRA) provides
+                    you with specific rights regarding your personal information:
+                </p>
+                <ul>
+                    <li><strong>Categories Collected:</strong> Identifiers (email address, display name, Firebase UID), internet or app activity diagnostics, and user-generated chat messages, used solely for the game and security purposes listed in Section 3.</li>
+                    <li><strong>No Sale or Sharing:</strong> RymeCo does <strong>not</strong> sell your personal information and does not share personal information for cross-context behavioral advertising.</li>
+                    <li><strong>Consumer Rights:</strong> You have the right to know and access the personal information we hold, request deletion (see Section 6), request correction of inaccurate information, and exercise these rights without discrimination.</li>
+                </ul>
+            </section>
+
+            <section class="policy-card">
+                <h2>9. Philippine Data Privacy Act (RA 10173)</h2>
+                <p>
+                    RymeCo respects your rights under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173).
+                    Under Section 16 of RA 10173, data subjects have the right to be informed, to object to processing,
+                    to access personal data, to rectify inaccuracies, to erase or block personal data, to claim damages,
+                    to data portability, and to file a complaint with the <strong>National Privacy Commission (NPC)</strong>.
+                    You may contact our privacy and data protection point of contact at
+                    <a class="inline-link" href="mailto:ractenopen@gmail.com?subject=DreamHunter%20DPA%20Inquiry">ractenopen@gmail.com</a>.
+                </p>
+            </section>
+
+            <section class="policy-card">
+                <h2>10. Children's Privacy</h2>
                 <p>
                     DreamHunter is not directed at children under the age of 13 (or the equivalent minimum age in your
                     jurisdiction). We do not knowingly collect personal information from children under 13. If you believe
@@ -131,10 +189,10 @@
             </section>
 
             <section class="policy-card">
-                <h2>8. Contact Us</h2>
+                <h2>11. Contact Us</h2>
                 <p>
                     If you have questions about this Privacy Policy, your data rights, or account deletion requests,
-                    contact the DreamHunter team at:
+                    contact RymeCo (Cebu, Philippines) at:
                 </p>
                 <p><strong>Email:</strong> <a class="inline-link" href="mailto:ractenopen@gmail.com?subject=DreamHunter%20Inquiry">ractenopen@gmail.com</a></p>
             </section>
@@ -168,12 +226,13 @@
                     <h3 class="footer-col-title">Legal</h3>
                     <ul class="footer-col-links">
                         <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="account-deletion.html">Account Deletion</a></li>
                         <li><a href="cookies.html">Cookie Preferences</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 RymeCo. All rights reserved.</span>
+                <span>&copy; 2025 RymeCo. All rights reserved.</span>
                 <span>Commercial inquiries: <a href="mailto:ractenopen@gmail.com?subject=DreamHunter%20Commercial%20Inquiry">ractenopen@gmail.com</a></span>
             </div>
         </div>
@@ -197,6 +256,6 @@
             }
         })();
     </script>
-    <script src="assets/cookies.js?v=20261229b" defer></script>
+    <script src="assets/cookies.js?v=20251229c" defer></script>
 </body>
 </html>

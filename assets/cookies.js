@@ -1,6 +1,6 @@
 (function () {
   var CONSENT_KEY = 'ryme_consent';
-  var VID_KEY = 'ryme_vid';
+  var LEGACY_VID_KEY = 'ryme_vid';
   var MAX_AGE = 15552000; // 180 days
 
   function getCookie(name) {
@@ -26,32 +26,23 @@
     setCookie(name, '', 0);
   }
 
-  function createVisitorId() {
-    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-      return window.crypto.randomUUID();
-    }
-    return 'rv-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-  }
-
   function accept() {
     setCookie(CONSENT_KEY, 'accepted', MAX_AGE);
-    if (!getCookie(VID_KEY)) {
-      setCookie(VID_KEY, createVisitorId(), MAX_AGE);
-    }
+    clearCookie(LEGACY_VID_KEY);
     removeBar();
     document.dispatchEvent(new CustomEvent('ryme:consent', { detail: { status: 'accepted' } }));
   }
 
   function essentialOnly() {
     setCookie(CONSENT_KEY, 'essential', MAX_AGE);
-    clearCookie(VID_KEY);
+    clearCookie(LEGACY_VID_KEY);
     removeBar();
     document.dispatchEvent(new CustomEvent('ryme:consent', { detail: { status: 'essential' } }));
   }
 
   function reset() {
     clearCookie(CONSENT_KEY);
-    clearCookie(VID_KEY);
+    clearCookie(LEGACY_VID_KEY);
     mountBar();
     document.dispatchEvent(new CustomEvent('ryme:consent', { detail: { status: 'unset' } }));
   }
@@ -119,15 +110,15 @@
         '</div>' +
         '<a class="rc-link" href="cookies.html">Cookie Policy</a>' +
       '</div>' +
-      '<p class="rc-desc">We use essential security cookies and optional cookies to remember preferences and improve your experience.</p>' +
+      '<p class="rc-desc">We store your consent preference locally. Analytics and advertising cookies are currently inactive.</p>' +
       '<div class="rc-prefs" id="rc-prefs">' +
         '<div class="rc-row">' +
-          '<div><div class="rc-row-t">Essential Security</div><div class="rc-row-s">Bot verification &amp; consent state</div></div>' +
+          '<div><div class="rc-row-t">Essential Preferences</div><div class="rc-row-s">Stores your cookie consent choice locally</div></div>' +
           '<span class="rc-pill">Always On</span>' +
         '</div>' +
         '<div class="rc-row">' +
-          '<div><div class="rc-row-t">Preferences &amp; Experience</div><div class="rc-row-s">Anonymous visitor ID for site settings</div></div>' +
-          '<label class="rc-switch" aria-label="Toggle preference cookies"><input type="checkbox" id="rc-opt-toggle" checked><span class="rc-slider"></span></label>' +
+          '<div><div class="rc-row-t">Optional Advertising</div><div class="rc-row-s">Inactive until ad features are enabled</div></div>' +
+          '<label class="rc-switch" aria-label="Toggle optional advertising preference"><input type="checkbox" id="rc-opt-toggle" checked><span class="rc-slider"></span></label>' +
         '</div>' +
       '</div>' +
       '<div class="rc-actions">' +
@@ -162,28 +153,20 @@
     rejectBtn.addEventListener('click', essentialOnly);
   }
 
-  document.addEventListener('contextmenu', function (e) {
-    if (e.target && e.target.closest && e.target.closest('img.pixel, .hero-art img, .market-panel img, .shot-frame img')) {
-      e.preventDefault();
-    }
-  });
-  document.addEventListener('dragstart', function (e) {
-    if (e.target && e.target.tagName === 'IMG') {
-      e.preventDefault();
-    }
-  });
-
   window.RymeConsent = {
     get: function () {
       return {
         consent: getCookie(CONSENT_KEY) || 'unset',
-        visitorId: getCookie(VID_KEY) || null,
       };
     },
     accept: accept,
     essentialOnly: essentialOnly,
     reset: reset,
   };
+
+  if (getCookie(LEGACY_VID_KEY)) {
+    clearCookie(LEGACY_VID_KEY);
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountBar);

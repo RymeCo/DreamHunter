@@ -69510,13 +69510,13 @@ q=A.M(a).ok.ax
 s=A.a0("THE VISION",m,m,m,m,m,q==null?m:q.lu(B.p.E(0.5),9,B.C,4),m,m)
 q=A.M(a).ok.z
 p=t.p
-q=A.bb(A.b([s,B.aC,A.a0("Step into a world where dreams and nightmares collide. DreamHunter is a high-octane dark fantasy survival experience, blending pixel-perfect retro aesthetics with modern atmospheric depth.",m,m,m,m,m,q==null?m:q.a9s(B.w,13,1.6),B.aH,m)],p),B.l,B.m,B.t)
+q=A.bb(A.b([s,B.aC,A.a0("Claim an empty dorm room before lights out, lock the door, and build haunted defenses to outlast the night across Classic, Nightmare, and Endless modes.",m,m,m,m,m,q==null?m:q.a9s(B.w,13,1.6),B.aH,m)],p),B.l,B.m,B.t)
 s=A.M(a).ok.ax
 s=A.a0("DEVELOPED BY",m,m,m,m,m,s==null?m:s.jV(B.aR,8,3),m,m)
 o=A.M(a).ok.r
-o=A.a0("RYME",m,m,m,m,m,o==null?m:o.lu(B.f,24,B.E,6),m,m)
+o=A.a0("RYMECO",m,m,m,m,m,o==null?m:o.lu(B.f,24,B.E,6),m,m)
 n=A.M(a).ok.z
-return A.lz(m,A.kx(A.bb(A.b([B.dP,l,B.d5,k,r,B.a4h,new A.bw(B.mM,q,m),B.a4i,s,B.aG,o,B.c6,A.a0("\xa9 2026 RYMECO",m,m,m,m,m,n==null?m:n.jV(B.f.E(0.1),9,1),m,m),B.d5],p),B.l,B.m,B.t),m,B.U,m,m,B.ao),m,520,!1,!1,!1,m,!0,"ABOUT DREAMHUNTER",340)},
+return A.lz(m,A.kx(A.bb(A.b([B.dP,l,B.d5,k,r,B.a4h,new A.bw(B.mM,q,m),B.a4i,s,B.aG,o,B.c6,A.a0("\xa9 2025 RYMECO",m,m,m,m,m,n==null?m:n.jV(B.f.E(0.1),9,1),m,m),B.d5],p),B.l,B.m,B.t),m,B.U,m,m,B.ao),m,520,!1,!1,!1,m,!0,"ABOUT DREAMHUNTER",340)},
 $C:"$3",
 $R:3,
 $S:180}

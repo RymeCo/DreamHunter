@@ -18,7 +18,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Conquer your dream. A high-octane survival dark fantasy action game.">
+  <meta name="description" content="Claim a dorm room, lock the door, and build haunted defenses to survive the night in DreamHunter by RymeCo.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,14 +31,6 @@
 
   <title>DreamHunter</title>
   <link rel="manifest" href="manifest.json">
-
-  <!-- 
-    Google AdSense / H5 Games Ads Script Setup.
-    To monetize in production, replace the 'client' query parameter ('ca-pub-3940256099942544') 
-    with your approved Google AdSense publisher ID.
-  -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3940256099942544"
-     crossorigin="anonymous"></script>
 </head>
 <body>
   <!--
@@ -49,50 +41,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script>
-    // 1. Initialize Ad Placement API Configuration
-    window.adConfig = window.adConfig || function() { (window.adsbygoogle = window.adsbygoogle || []).push(arguments); };
-    adConfig({
-      preloadAdBreaks: 'on',
-      onReady: () => {
-        console.log("Google Ad Placement API initialized and ready.");
-      }
-    });
-
-    // 2. Global Helper for Dart/Flutter Web integration
-    window.showH5RewardedAd = function(onAdLoaded, onRewardEarned, onAdDismissed, onAdFailed) {
-      if (typeof adBreak === 'undefined') {
-        console.warn("Google H5 adBreak function is not loaded. Falling back to simulator.");
-        onAdFailed();
-        return;
-      }
-
-      adBreak({
-        type: 'rewarded',
-        name: 'roulette_spin',
-        beforeAd: () => {
-          console.log("H5 Ad Placement: beforeAd");
-          onAdLoaded();
-        },
-        beforeReward: (showAdFn) => {
-          console.log("H5 Ad Placement: beforeReward");
-          showAdFn(); // Automatically trigger show
-        },
-        adViewed: () => {
-          console.log("H5 Ad Placement: adViewed");
-          onRewardEarned();
-        },
-        adDismissed: () => {
-          console.log("H5 Ad Placement: adDismissed");
-          onAdDismissed();
-        },
-        afterAd: () => {
-          console.log("H5 Ad Placement: afterAd");
-        }
-      });
-    };
-  </script>
-
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

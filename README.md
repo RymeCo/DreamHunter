@@ -15,4 +15,4 @@
 - **[RymeCo](https://rymeco.pages.dev/)**
 
 ## License
-**[Proprietary](LICENSE)** — Copyright (c) 2026 RymeCo. All rights reserved. Commercial & licensing inquiries: [ractenopen@gmail.com](mailto:ractenopen@gmail.com).
+**[Proprietary](LICENSE)** — Copyright (c) 2025 RymeCo. All rights reserved. Commercial & licensing inquiries: [ractenopen@gmail.com](mailto:ractenopen@gmail.com).
