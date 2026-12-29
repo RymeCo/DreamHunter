@@ -211,6 +211,16 @@ export async function onRequest(context) {
     return next();
   }
 
+  // Let missing routes return true HTTP 404 (no soft-404 SEO penalties) and let redirects/non-HTML pass cleanly
+  const upstream = await next();
+  if (upstream.status === 404 || upstream.status === 308 || upstream.status === 301) {
+    return upstream;
+  }
+  const ct = upstream.headers.get('content-type') || '';
+  if (!ct.includes('text/html')) {
+    return upstream;
+  }
+
   const target = url.pathname + url.search;
   return new Response(renderGatePage(siteKey, target), {
     status: 200,
