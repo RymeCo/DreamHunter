@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Deletion | DreamHunter</title>
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+
+    <meta name="title" content="Account Deletion | DreamHunter">
+    <meta name="description" content="How to permanently delete your DreamHunter account and associated data.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c4dff;
+            --primary-rgb: 124, 77, 255;
+            --danger: #ff5252;
+            --bg: #0d0d0d;
+            --text: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.72);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --glass: rgba(20, 20, 20, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --vignette: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.85) 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                var(--vignette),
+                radial-gradient(circle at 50% 0%, rgba(var(--primary-rgb), 0.12) 0%, transparent 55%);
+            color: var(--text);
+            font-family: 'Quicksand', sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 28px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--glass-border);
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity 0.25s ease;
+        }
+
+        .brand:hover { opacity: 1; }
+
+        .brand img {
+            height: 60px;
+            width: auto;
+            filter: grayscale(1) brightness(2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+            text-shadow: 0 0 10px rgba(var(--primary-rgb), 0.5);
+        }
+
+        main {
+            padding: 48px 0 64px;
+            flex: 1;
+        }
+
+        .page-tag {
+            font-size: 0.7rem;
+            font-weight: 900;
+            color: var(--danger);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .card p:last-child { margin-bottom: 0; }
+
+        .card ol,
+        .card ul {
+            margin: 10px 0 8px 22px;
+            color: var(--text-dim);
+            font-size: 0.94rem;
+            font-weight: 500;
+        }
+
+        .card li { margin-bottom: 8px; }
+
+        .card strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        a.inline-link {
+            color: #a98bff;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        a.inline-link:hover { color: #ffffff; }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(var(--primary-rgb), 0.6);
+            background: rgba(var(--primary-rgb), 0.16);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            background: rgba(var(--primary-rgb), 0.35);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 24px 0 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.72rem;
+        }
+
+        .footer-links a:hover { color: var(--primary); }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 18px; }
+            .brand img { height: 42px; }
+            .nav-links { gap: 14px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="brand">
+                <img src="assets/by_ryme.png" alt="RymeCo">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="demo/">Play Online</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="account-deletion.html" class="active">Account Deletion</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-tag">User Data Rights</div>
+            <h1>Account &amp; Data Deletion</h1>
+            <p class="meta">DreamHunter by RymeCo | Permanent Account Removal Guide</p>
+
+            <section class="card">
+                <h2>1. Delete Your Account In-App (Recommended)</h2>
+                <p>You can permanently delete your DreamHunter account directly inside the app with immediate effect:</p>
+                <ol>
+                    <li>Launch <strong>DreamHunter</strong> and ensure you are signed in to the account you want to delete.</li>
+                    <li>Open your <strong>Profile</strong> screen from the main dashboard.</li>
+                    <li>Tap <strong>Delete Account</strong>.</li>
+                    <li>Review the permanent deletion warning and confirm. If prompted for recent login verification, enter your account password.</li>
+                    <li>Your cloud account, profile data, and local session data are erased immediately, and the app returns to guest mode.</li>
+                </ol>
+            </section>
+
+            <section class="card">
+                <h2>2. Web &amp; Email Deletion Request Fallback</h2>
+                <p>
+                    If you have already uninstalled DreamHunter or cannot access your account in-app, you can request
+                    manual deletion by email:
+                </p>
+                <ul>
+                    <li><strong>Recipient:</strong> <a class="inline-link" href="mailto:ractenopen@gmail.com?subject=DreamHunter%20Account%20Deletion%20Request">ractenopen@gmail.com</a></li>
+                    <li><strong>Required Subject:</strong> <code>DreamHunter Account Deletion Request</code></li>
+                    <li><strong>Verification Details:</strong> Send the email from the address registered to your DreamHunter account and include your display name (or UID, if known).</li>
+                </ul>
+                <p>
+                    Once we verify ownership of the registered email address, we permanently delete your account and
+                    associated player data (typically within 7 days).
+                </p>
+                <div class="cta-row">
+                    <a class="btn" href="mailto:ractenopen@gmail.com?subject=DreamHunter%20Account%20Deletion%20Request">Email Deletion Request</a>
+                    <a class="btn" href="privacy.html">Read Privacy Policy</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>3. Data Deleted Immediately</h2>
+                <p>Deleting your DreamHunter account permanently removes the following data:</p>
+                <ul>
+                    <li><strong>Firebase Authentication Account:</strong> Your login credentials, UID, and registered email address.</li>
+                    <li><strong>Firestore Player Document:</strong> Your profile record (<code>players/{uid}</code>), display name, verification flags, and account metadata.</li>
+                    <li><strong>Saved Progression &amp; Inventory:</strong> Level, XP, Dream Coins, Hell Stones, unlocked hunters/characters, inventory items, roulette state, and total playtime.</li>
+                    <li><strong>Blocked Users List:</strong> Your personal list of blocked chat users.</li>
+                    <li><strong>Leaderboard Entries:</strong> Your entries in the public cached leaderboard (<code>system/leaderboard</code>).</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>4. Temporary Security &amp; Abuse Log Retention</h2>
+                <p>
+                    To preserve community safety, investigate abuse reports, and prevent ban evasion, anonymized security
+                    and moderation audit logs (without your email address or active profile record) may be retained for
+                    up to <strong>30 days</strong> before automatic purging.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <div>RymeCo | DreamHunter</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="downloads.html">Downloads</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="account-deletion.html">Account Deletion</a>
+                <a href="mailto:ractenopen@gmail.com">Contact</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

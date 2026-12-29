@@ -493,6 +493,42 @@
             opacity: 1;
         }
 
+        /* --- FOOTER --- */
+        footer {
+            width: 100%;
+            margin-top: 24px;
+            padding: 28px 0 40px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
         @media (max-width: 900px) {
             .platform-grid { grid-template-columns: repeat(2, 1fr); }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -541,11 +577,13 @@
 
     <div class="container">
         <header>
-            <div class="brand" id="admin-trigger" style="cursor: pointer;">
+            <a href="index.html" class="brand">
                 <img src="assets/by_ryme.png" alt="Ryme">
-            </div>
+            </a>
             <nav class="nav-links">
                 <a href="downloads.html" class="nav-download">Downloads</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="account-deletion.html">Account Deletion</a>
                 <a href="mailto:ractenopen@gmail.com" class="nav-email">Contact Us</a>
             </nav>
         </header>
@@ -558,17 +596,16 @@
             <div class="platform-grid">
                 <a href="downloads/dreamhunter-release.apk" class="platform-card">
                     <b>Android</b>
-                    <span>v1.0.6 • .APK</span>
+                    <span>v1.0.6 | .APK</span>
                 </a>
                 <a href="downloads/dreamhunter-release.ipa" class="platform-card">
                     <b>iOS</b>
-                    <span>v1.0.6 • .IPA (Unsigned)</span>
+                    <span>v1.0.6 | .IPA (Unsigned)</span>
                 </a>
                 <a href="demo/" class="platform-card">
                     <b>Play Online</b>
                     <span>Launch Web App</span>
                 </a>
-            </div>
             </div>
         </section>
 
@@ -589,12 +626,12 @@
                     <div class="slide">
                         <div class="slide-tag">Powered By</div>
                         <div class="tech-grid">
-                            <img src="https://cdn.simpleicons.org/flutter/02569B" title="Flutter" class="tech-icon">
-                            <img src="https://cdn.simpleicons.org/dart/0175C2" title="Dart" class="tech-icon">
-                            <img src="https://cdn.simpleicons.org/fastapi/05998B" title="FastAPI" class="tech-icon">
-                            <img src="https://cdn.simpleicons.org/firebase/FFCA28" title="Firebase" class="tech-icon">
-                            <img src="https://cdn.simpleicons.org/render/46E3B7" title="Render" class="tech-icon">
-                            <img src="https://cdn.simpleicons.org/jira/0052CC" title="Jira" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/flutter/02569B" alt="Flutter" title="Flutter" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/dart/0175C2" alt="Dart" title="Dart" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/fastapi/05998B" alt="FastAPI" title="FastAPI" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/firebase/FFCA28" alt="Firebase" title="Firebase" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/render/46E3B7" alt="Render" title="Render" class="tech-icon">
+                            <img src="https://cdn.simpleicons.org/jira/0052CC" alt="Jira" title="Jira" class="tech-icon">
                         </div>
                     </div>
                     <!-- Slide 4: Team -->
@@ -626,30 +663,17 @@
                 </div>
             </div>
         </section>
+        <footer>
+            <span>RymeCo | DreamHunter</span>
+            <div class="footer-links">
+                <a href="downloads.html">Downloads</a>
+                <a href="demo/">Play Online</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="account-deletion.html">Account Deletion</a>
+                <a href="mailto:ractenopen@gmail.com">Contact</a>
+            </div>
+        </footer>
     </div>
-
-    <script>
-        let clickCount = 0;
-        let lastClickTime = 0;
-        const trigger = document.getElementById('admin-trigger');
-
-        trigger.addEventListener('click', () => {
-            const currentTime = new Date().getTime();
-            
-            // Reset if more than 1 second between clicks
-            if (currentTime - lastClickTime > 1000) {
-                clickCount = 0;
-            }
-            
-            clickCount++;
-            lastClickTime = currentTime;
-
-            if (clickCount >= 3) {
-                window.location.href = 'downloads/admin-release.apk';
-                clickCount = 0; // Reset
-            }
-        });
-    </script>
 
 </body>
 </html>
