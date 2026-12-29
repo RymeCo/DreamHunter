@@ -6,7 +6,13 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
+
+/assets/site.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/cookies.js
+  Cache-Control: public, max-age=300, must-revalidate
 
 /demo/canvaskit/*
   Cache-Control: public, max-age=31536000, immutable
