@@ -76,16 +76,18 @@ function escapeHtml(s) {
   })[c]);
 }
 
-function renderGatePage(siteKey, nextPath) {
+function renderGatePage(siteKey, nextPath, host, rayId) {
   const safeNext = escapeHtml(nextPath);
   const safeKey = escapeHtml(siteKey);
+  const safeHost = escapeHtml(host);
+  const safeRay = escapeHtml(rayId || 'cloudflare');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Security Check | DreamHunter</title>
+  <title>Just a moment... | DreamHunter</title>
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
@@ -94,73 +96,106 @@ function renderGatePage(siteKey, nextPath) {
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #09080f;
-      color: #f3effa;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      background: #0a0a0c;
+      color: #f0f0f2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .gate {
+    main {
+      flex: 1;
       width: 100%;
-      max-width: 390px;
-      padding: 28px 24px;
-      background: #12101c;
-      border: 1px solid #2d2640;
-      border-radius: 10px;
-      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(64px, 14vh, 140px) 24px 48px;
     }
-    .logo {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 12px;
-      display: block;
-      object-fit: contain;
+    .host-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .host-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #17181f;
+      border: 1px solid #2b2d38;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #f0f0f2;
+      flex-shrink: 0;
     }
     h1 {
-      margin: 0 0 6px;
-      font-size: 16px;
+      margin: 0;
+      font-size: clamp(24px, 4vw, 32px);
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #ffffff;
     }
-    p {
-      margin: 0 0 20px;
-      font-size: 13px;
-      color: #a59bb9;
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(16px, 2.4vw, 20px);
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+    p.msg {
+      margin: 0 0 28px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #a1a1aa;
+      max-width: 560px;
     }
     .widget-wrap {
-      display: flex;
-      justify-content: center;
-      min-height: 68px;
+      min-height: 70px;
+      margin-bottom: 16px;
     }
     .err {
-      margin-top: 12px;
-      font-size: 12px;
-      color: #e8435e;
+      font-size: 13px;
+      color: #f87171;
       display: none;
     }
-    .foot {
-      margin-top: 18px;
-      font-size: 11px;
-      color: #726888;
+    footer {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 24px 28px;
+      border-top: 1px solid #23242b;
+      text-align: center;
+      font-size: 12px;
+      color: #71717a;
+      line-height: 1.7;
+    }
+    footer a {
+      color: #a1a1aa;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
   </style>
 </head>
 <body>
-  <main class="gate">
-    <img class="logo" src="/assets/logo.png" alt="DreamHunter">
-    <h1>DreamHunter</h1>
-    <p>Verifying connection</p>
+  <main>
+    <div class="host-row">
+      <span class="host-mark" aria-hidden="true">R</span>
+      <h1>${safeHost}</h1>
+    </div>
+    <h2>Performing security verification</h2>
+    <p class="msg">This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.</p>
     <form id="gate-form" method="POST" action="/_verify">
       <input type="hidden" name="next" value="${safeNext}">
       <div class="widget-wrap">
         <div class="cf-turnstile" data-sitekey="${safeKey}" data-theme="dark" data-callback="onVerified" data-error-callback="onGateError"></div>
       </div>
     </form>
-    <div id="gate-err" class="err">Verification failed. Reload to try again.</div>
-    <div class="foot">&copy; 2026 RymeCo. All rights reserved.</div>
+    <div id="gate-err" class="err">Verification failed. Reload this page to try again.</div>
   </main>
+  <footer>
+    <div>Ray ID: <code>${safeRay}</code></div>
+    <div>Performance &amp; security by <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare</a> &middot; <a href="/cookies">Cookies</a></div>
+  </footer>
   <script>
     function onVerified() {
       document.getElementById('gate-form').submit();
@@ -211,7 +246,6 @@ export async function onRequest(context) {
     return next();
   }
 
-  // Let missing routes return true HTTP 404 (no soft-404 SEO penalties) and let redirects/non-HTML pass cleanly
   const upstream = await next();
   if (upstream.status === 404 || upstream.status === 308 || upstream.status === 301) {
     return upstream;
@@ -222,7 +256,8 @@ export async function onRequest(context) {
   }
 
   const target = url.pathname + url.search;
-  return new Response(renderGatePage(siteKey, target), {
+  const rayId = request.headers.get('cf-ray') || '';
+  return new Response(renderGatePage(siteKey, target, url.host, rayId), {
     status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
