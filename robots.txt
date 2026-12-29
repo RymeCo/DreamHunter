@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /_verify
 
 Sitemap: https://dreamhunter.pages.dev/sitemap.xml
