@@ -1,32 +1,18 @@
 # DreamHunter
 
 <p align="center">
-  <img src="assets/hero_logo.png" alt="DreamHunter Logo" width="300"/>
+  <img src="assets/hero_logo.png" alt="DreamHunter Logo" width="280"/>
 </p>
 
-**DreamHunter** is a modern, cross-platform tactical adventure game built with Flutter.
+**DreamHunter** is a pixel dorm survival game by [RymeCo](https://rymeco.pages.dev/), playable on Android and in your web browser.
 
-## Platforms
-- **Android:** Available as an `.apk`
-- **iOS:** Available as an unsigned `.ipa`
-- **Web:** Play directly in your browser at [DreamHunter Web App](https://rymeco.github.io/DreamHunter/demo/)
+## Official Links
+- **[Official Website](https://dreamhunter.pages.dev/)**
+- **[Play Online](https://dreamhunter.pages.dev/demo/)**
+- **[Downloads](https://dreamhunter.pages.dev/downloads.html)**
+- **[Privacy Policy](https://dreamhunter.pages.dev/privacy.html)**
+- **[Account Deletion](https://dreamhunter.pages.dev/account-deletion.html)**
+- **[RymeCo](https://rymeco.pages.dev/)**
 
-## Official Links & Policies
-- **[Official Website & Downloads](https://rymeco.github.io/DreamHunter/)**
-- **[Play Online](https://rymeco.github.io/DreamHunter/demo/)**
-- **[Privacy Policy](https://rymeco.github.io/DreamHunter/privacy.html)**
-- **[Account & Data Deletion](https://rymeco.github.io/DreamHunter/account-deletion.html)**
-
-## Features
-- Fast-paced tactical survival mechanics
-- Cross-platform support (Mobile & Web)
-- Dynamic progression and task systems
-- Live web version available
-
-## Technology Stack
-- **Frontend Engine:** Flutter & Dart
-- **Backend Services:** FastAPI & Firebase
-- **Hosting:** GitHub Pages (Web) & Render (API)
-
----
-*Developed by RymeCo x Royette Andrei C. Telar*
+## License
+Licensed under **[PolyForm Noncommercial 1.0.0](LICENSE)** — free for non-commercial use. For commercial or monetized use, contact [ractenopen@gmail.com](mailto:ractenopen@gmail.com).

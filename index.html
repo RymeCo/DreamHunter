@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DreamHunter | Tactical Dorm Survival Tower Defense by RymeCo</title>
+    <title>DreamHunter | Pixel Dorm Survival by RymeCo</title>
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/favicon.png">
     <link rel="canonical" href="https://dreamhunter.pages.dev/">
 
     <!-- Primary Meta Tags & SEO -->
-    <meta name="title" content="DreamHunter | Tactical Dorm Survival Tower Defense by RymeCo">
-    <meta name="description" content="Play DreamHunter free online or on Android. Lock your dorm door, build Sentry Turrets, Cryo Coils, Shock Spikes, and Siphon Spires, unlock Hunter passives, and survive Blood Moon nightmares in Classic, Nightmare, and Endless modes.">
-    <meta name="keywords" content="DreamHunter, RymeCo, dorm survival game, haunted dorm tower defense, pixel art tower defense, browser survival game, Android APK tower defense, indie horror strategy game, endless tower defense">
+    <meta name="title" content="DreamHunter | Pixel Dorm Survival by RymeCo">
+    <meta name="description" content="Claim a dorm room, lock the door, and survive the night. Play DreamHunter free in your browser or on Android across Classic, Nightmare, and Endless modes.">
+    <meta name="keywords" content="DreamHunter, RymeCo, dorm survival game, pixel art survival, browser game, Android survival game, indie horror strategy">
     <meta name="author" content="RymeCo">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <meta name="theme-color" content="#0a0810">
+    <meta name="theme-color" content="#09080f">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DreamHunter by RymeCo">
     <meta property="og:url" content="https://dreamhunter.pages.dev/">
-    <meta property="og:title" content="DreamHunter | Tactical Dorm Survival Tower Defense">
-    <meta property="og:description" content="Lock the dorm door. Build pixel-art defenses. Outlast Blood Moon nightmares on Android and in your browser.">
+    <meta property="og:title" content="DreamHunter | Pixel Dorm Survival by RymeCo">
+    <meta property="og:description" content="Claim a dorm room. Lock the door. Survive the night. Play free on Android and in your browser.">
     <meta property="og:image" content="https://dreamhunter.pages.dev/assets/logo.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dreamhunter.pages.dev/">
-    <meta name="twitter:title" content="DreamHunter | Tactical Dorm Survival Tower Defense">
-    <meta name="twitter:description" content="Free gothic-pixel dorm survival strategy game on Android and Web. Classic, Nightmare, and Endless wave modes.">
+    <meta name="twitter:title" content="DreamHunter | Pixel Dorm Survival by RymeCo">
+    <meta name="twitter:description" content="Claim a dorm room. Lock the door. Survive the night. Play free on Android and in your browser.">
     <meta name="twitter:image" content="https://dreamhunter.pages.dev/assets/logo.png">
 
     <!-- Structured Data (Schema.org VideoGame) -->
@@ -39,10 +39,10 @@
       "@type": "VideoGame",
       "name": "DreamHunter",
       "alternateName": "DreamHunter Dorm Survival",
-      "description": "A gothic-cyberpunk pixel-art dorm survival tower-defense strategy game where players fortify rooms, deploy automated defenses, unleash active skills, and survive escalating nightmare archetypes in Classic, Nightmare, and Endless modes.",
+      "description": "A gothic pixel-art dorm survival strategy game where players claim a room, lock the door, build defenses, and outlast nightmare waves across Classic, Nightmare, and Endless modes.",
       "url": "https://dreamhunter.pages.dev/",
       "image": "https://dreamhunter.pages.dev/assets/logo.png",
-      "genre": ["Tower Defense", "Survival", "Strategy", "Indie"],
+      "genre": ["Survival", "Strategy", "Indie"],
       "gamePlatform": ["Android", "Web Browser"],
       "operatingSystem": "Android, Web",
       "applicationCategory": "Game",
@@ -50,7 +50,7 @@
       "author": {
         "@type": "Organization",
         "name": "RymeCo",
-        "url": "https://github.com/RymeCo"
+        "url": "https://rymeco.pages.dev/"
       },
       "offers": {
         "@type": "Offer",
@@ -64,715 +64,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-void: #09080f;
-            --bg-stone: #12101c;
-            --bg-panel: #181424;
-            --border-iron: #2d2640;
-            --border-bright: #493b6b;
-            --ink: #f3effa;
-            --ink-dim: #a59bb9;
-            --ink-muted: #726888;
-            --rune-violet: #b65cff;
-            --ember-gold: #f5b642;
-            --frost-cyan: #4fe3ff;
-            --blood-red: #e8435e;
-            --max-w: 1120px;
-        }
-
-        *, *::before, *::after { box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            background: var(--bg-void);
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg-void);
-            color: var(--ink);
-            font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-            line-height: 1.55;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        img { max-width: 100%; display: block; }
-        .pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
-
-        .wrap {
-            width: 100%;
-            max-width: var(--max-w);
-            margin: 0 auto;
-            padding: 0 clamp(16px, 4vw, 32px);
-        }
-
-        /* --- NAVIGATION --- */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: rgba(9, 8, 15, 0.86);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-iron);
-        }
-
-        .nav-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 64px;
-            gap: 16px;
-        }
-
-        .brand-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--ink);
-            flex-shrink: 0;
-        }
-
-        .brand-link img {
-            height: 36px;
-            width: auto;
-            filter: brightness(1.35);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .nav-links a {
-            color: var(--ink-dim);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover { color: var(--ember-gold); }
-
-        .nav-cta {
-            padding: 8px 14px;
-            border: 1px solid var(--rune-violet);
-            background: rgba(182, 92, 255, 0.14);
-            color: var(--ink) !important;
-            border-radius: 4px;
-        }
-
-        .nav-cta:hover {
-            background: rgba(182, 92, 255, 0.28);
-        }
-
-        .menu-toggle {
-            display: none;
-            background: var(--bg-panel);
-            border: 1px solid var(--border-iron);
-            color: var(--ink);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        /* --- HERO STAGE --- */
-        .hero-stage {
-            position: relative;
-            overflow: hidden;
-            border-bottom: 1px solid var(--border-iron);
-            background:
-                linear-gradient(180deg, rgba(9, 8, 15, 0.74) 0%, rgba(9, 8, 15, 0.90) 75%, var(--bg-void) 100%),
-                url('assets/game/main_background.webp') center / cover no-repeat;
-            padding: clamp(36px, 7vw, 84px) 0 clamp(44px, 7vw, 88px);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-            gap: clamp(28px, 5vw, 56px);
-            align-items: center;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ember-gold);
-            margin-bottom: 14px;
-        }
-
-        .eyebrow-dot {
-            width: 7px;
-            height: 7px;
-            background: var(--blood-red);
-            display: inline-block;
-            box-shadow: 0 0 10px var(--blood-red);
-        }
-
-        .hero-copy h1 {
-            margin: 0 0 14px;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: clamp(2.15rem, 5.4vw, 4.1rem);
-            font-weight: 900;
-            line-height: 1.04;
-            letter-spacing: 0.04em;
-            color: #ffffff;
-            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
-        }
-
-        .hero-lead {
-            margin: 0 0 26px;
-            max-width: 54ch;
-            color: var(--ink-dim);
-            font-size: clamp(0.95rem, 1.6vw, 1.08rem);
-        }
-
-        .cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 13px 22px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            font-weight: 800;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .btn:hover { transform: translateY(-2px); }
-
-        .btn-primary {
-            background: var(--ember-gold);
-            color: #120d06;
-            border: 1px solid #ffd57e;
-            box-shadow: 0 8px 24px rgba(245, 182, 66, 0.24);
-        }
-
-        .btn-primary:hover { background: #ffc85f; }
-
-        .btn-secondary {
-            background: rgba(24, 20, 36, 0.88);
-            color: var(--ink);
-            border: 1px solid var(--border-bright);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--frost-cyan);
-            color: var(--frost-cyan);
-        }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--ink-dim);
-            border: 1px solid var(--border-iron);
-            padding: 12px 16px;
-        }
-
-        .btn-ghost:hover {
-            color: var(--ink);
-            border-color: var(--border-bright);
-        }
-
-        .detect-status {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            color: var(--frost-cyan);
-            min-height: 1.4em;
-            margin-bottom: 22px;
-        }
-
-        .mode-strip {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .mode-chip {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 5px 10px;
-            background: rgba(18, 16, 28, 0.85);
-            border: 1px solid var(--border-iron);
-            color: var(--ink-dim);
-            border-radius: 3px;
-        }
-
-        .mode-chip strong { color: var(--ink); }
-
-        /* --- HERO PIXEL STAGE --- */
-        .hero-art {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: clamp(16px, 3vw, 28px);
-            background: rgba(14, 11, 22, 0.72);
-            border: 1px solid var(--border-iron);
-            border-radius: 8px;
-            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
-        }
-
-        .hero-art::before,
-        .hero-art::after {
-            content: '';
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            border: 2px solid var(--rune-violet);
-            pointer-events: none;
-        }
-
-        .hero-art::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-        .hero-art::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
-
-        .dorm-showcase {
-            position: relative;
-            width: min(300px, 78%);
-            margin: 6px auto 14px;
-        }
-
-        .dorm-img {
-            width: 100%;
-            height: auto;
-            filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
-        }
-
-        .orb-float {
-            position: absolute;
-            top: 8%;
-            right: -6%;
-            width: clamp(44px, 9vw, 60px);
-            height: auto;
-            filter: drop-shadow(0 0 14px rgba(245, 182, 66, 0.65));
-            animation: floatBob 3.4s ease-in-out infinite;
-        }
-
-        @keyframes floatBob {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .art-caption {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-iron);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--ink-dim);
-        }
-
-        .art-caption b { color: var(--rune-violet); }
-
-        /* --- SECTIONS --- */
-        section.band {
-            padding: clamp(44px, 7vw, 80px) 0;
-            border-bottom: 1px solid var(--border-iron);
-        }
-
-        .section-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: clamp(24px, 4vw, 36px);
-        }
-
-        .section-kicker {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--rune-violet);
-            margin-bottom: 6px;
-        }
-
-        .section-head h2 {
-            margin: 0;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: clamp(1.45rem, 3.2vw, 2.15rem);
-            font-weight: 900;
-            letter-spacing: 0.03em;
-        }
-
-        .section-note {
-            margin: 0;
-            max-width: 46ch;
-            color: var(--ink-dim);
-            font-size: 0.92rem;
-        }
-
-        /* --- ARSENAL GRID --- */
-        .arsenal-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 16px;
-        }
-
-        .unit-card {
-            background: var(--bg-stone);
-            border: 1px solid var(--border-iron);
-            border-radius: 6px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .unit-card:hover {
-            border-color: var(--border-bright);
-            transform: translateY(-3px);
-        }
-
-        .unit-top {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .sprite-box {
-            width: 60px;
-            height: 60px;
-            flex-shrink: 0;
-            background: var(--bg-void);
-            border: 1px solid var(--border-iron);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-        }
-
-        .sprite-box img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-        }
-
-        .unit-name {
-            margin: 0 0 3px;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--ink);
-        }
-
-        .unit-role {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--frost-cyan);
-        }
-
-        .unit-desc {
-            margin: 0;
-            font-size: 0.86rem;
-            color: var(--ink-dim);
-        }
-
-        /* --- HUNTERS & NIGHT MARKET SPLIT --- */
-        .split-band {
-            display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-            gap: clamp(24px, 4vw, 44px);
-            align-items: center;
-        }
-
-        .hunter-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .hunter-row {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 14px 16px;
-            background: var(--bg-stone);
-            border: 1px solid var(--border-iron);
-            border-radius: 6px;
-        }
-
-        .hunter-sprite {
-            width: 46px;
-            height: 64px;
-            flex-shrink: 0;
-            background: var(--bg-void);
-            border: 1px solid var(--border-iron);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px;
-        }
-
-        .hunter-sprite img {
-            height: 52px;
-            width: auto;
-        }
-
-        .hunter-meta h3 {
-            margin: 0 0 3px;
-            font-size: 0.98rem;
-            color: var(--ink);
-        }
-
-        .hunter-meta span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--ember-gold);
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .hunter-meta p {
-            margin: 0;
-            font-size: 0.84rem;
-            color: var(--ink-dim);
-        }
-
-        .market-panel {
-            background: var(--bg-stone);
-            border: 1px solid var(--border-iron);
-            border-radius: 8px;
-            padding: clamp(20px, 3vw, 28px);
-            text-align: center;
-        }
-
-        .market-panel img {
-            width: min(260px, 85%);
-            margin: 0 auto 14px;
-            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
-        }
-
-        .market-panel h3 {
-            margin: 0 0 8px;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 1.25rem;
-        }
-
-        .market-panel p {
-            margin: 0 auto;
-            max-width: 40ch;
-            font-size: 0.88rem;
-            color: var(--ink-dim);
-        }
-
-        /* --- SCREENSHOTS GALLERY --- */
-        .shots-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(14px, 2.5vw, 28px);
-            align-items: start;
-        }
-
-        .shot-frame {
-            margin: 0;
-            background: #06050a;
-            border: 2px solid var(--border-iron);
-            border-radius: 14px;
-            overflow: hidden;
-            cursor: zoom-in;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .shot-frame:hover {
-            border-color: var(--ember-gold);
-            transform: translateY(-4px);
-        }
-
-        .shot-frame img {
-            width: 100%;
-            aspect-ratio: 9 / 19;
-            object-fit: cover;
-        }
-
-        .shot-frame figcaption {
-            padding: 10px 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--ink-dim);
-            border-top: 1px solid var(--border-iron);
-            background: var(--bg-stone);
-        }
-
-        /* --- LIGHTBOX --- */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(6, 5, 10, 0.92);
-            padding: 20px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lightbox.open { display: flex; }
-
-        .lightbox img {
-            max-height: 88vh;
-            max-width: 92vw;
-            border: 2px solid var(--border-bright);
-            border-radius: 10px;
-        }
-
-        .lightbox-close {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            background: var(--bg-panel);
-            border: 1px solid var(--border-bright);
-            color: var(--ink);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 800;
-            padding: 8px 14px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            padding: 32px 0 44px;
-            color: var(--ink-muted);
-            font-size: 0.8rem;
-        }
-
-        .footer-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .footer-links a {
-            color: var(--ink-dim);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        .footer-links a:hover { color: var(--ember-gold); }
-
-        /* --- RESPONSIVE BREAKPOINTS --- */
-        @media (max-width: 900px) {
-            .hero-grid,
-            .split-band {
-                grid-template-columns: 1fr;
-            }
-            .hero-art {
-                max-width: 460px;
-                width: 100%;
-                margin: 0 auto;
-            }
-        }
-
-        @media (max-width: 760px) {
-            .menu-toggle { display: inline-flex; }
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0;
-                background: #100d19;
-                border-bottom: 1px solid var(--border-iron);
-                padding: 8px 16px 14px;
-            }
-            .nav-links.open { display: flex; }
-            .nav-links a {
-                padding: 11px 8px;
-                border-bottom: 1px solid rgba(45, 38, 64, 0.5);
-            }
-            .nav-links a:last-child { border-bottom: none; margin-top: 8px; text-align: center; }
-
-            .shots-grid {
-                grid-template-columns: repeat(3, minmax(190px, 1fr));
-                overflow-x: auto;
-                padding-bottom: 8px;
-                scroll-snap-type: x mandatory;
-                -webkit-overflow-scrolling: touch;
-            }
-            .shot-frame { scroll-snap-align: start; }
-        }
-
-        @media (max-width: 480px) {
-            .cta-row { flex-direction: column; }
-            .cta-row .btn { width: 100%; }
-            .hunter-row { align-items: flex-start; }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
     <header class="site-header">
         <div class="wrap nav-bar">
-            <a href="index.html" class="brand-link" aria-label="DreamHunter Home">
-                <img src="assets/by_ryme.png" alt="RymeCo">
-            </a>
-            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <div class="brand-cluster">
+                <a href="index.html" class="brand-link" aria-label="DreamHunter Home">
+                    <span class="brand-badge">
+                        <img src="assets/logo.png" alt="DreamHunter">
+                    </span>
+                    <span class="brand-name">DreamHunter</span>
+                </a>
+                <a href="https://rymeco.pages.dev/" class="brand-parent">by RymeCo</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Menu</span>
+            </button>
             <nav class="nav-links" id="main-nav" aria-label="Primary Navigation">
-                <a href="#arsenal">Defenses</a>
-                <a href="#hunters">Hunters</a>
+                <a href="index.html" class="active" aria-current="page">Home</a>
                 <a href="downloads.html">Downloads</a>
                 <a href="privacy.html">Privacy</a>
+                <a href="account-deletion.html">Account Deletion</a>
                 <a href="demo/" class="nav-cta">Play Online</a>
             </nav>
         </div>
@@ -784,37 +98,61 @@
                 <div class="hero-copy">
                     <div class="eyebrow">
                         <span class="eyebrow-dot" aria-hidden="true"></span>
-                        <span>RymeCo • Pixel Dorm Survival TD</span>
+                        <span>RymeCo | Pixel Dorm Survival</span>
                     </div>
                     <h1>DREAMHUNTER</h1>
                     <p class="hero-lead">
-                        Claim a dorm room before the 30-second grace timer expires. Reinforce the door, stack automated pixel-art defenses, trigger Overdrive or Aegis Barrier at the last second, and survive Blood Moon nightmares.
+                        Claim a dorm room. Lock the door. Survive the night. Fortify your walls, build haunted defenses, and outlast what stalks the dark halls.
                     </p>
 
                     <div class="cta-row">
-                        <a id="hero-primary-cta" href="demo/" class="btn btn-primary">Play In Browser</a>
-                        <a id="hero-secondary-cta" href="downloads.html" class="btn btn-secondary">Download Android APK</a>
-                        <a href="downloads.html" class="btn btn-ghost">All Builds</a>
+                        <a id="hero-primary-cta" href="demo/" class="btn btn-primary">Play in Browser</a>
+                        <a id="hero-secondary-cta" href="downloads.html" class="btn btn-secondary">Download for Android</a>
                     </div>
-                    <div id="device-detect-note" class="detect-status">Detecting your device for the best build...</div>
 
                     <div class="mode-strip" aria-label="Game Modes">
                         <span class="mode-chip"><strong>Classic</strong> Hunt</span>
-                        <span class="mode-chip"><strong>Nightmare</strong> 1.75x Rewards</span>
-                        <span class="mode-chip"><strong>Endless</strong> Escalating Waves</span>
-                        <span class="mode-chip"><strong>Free</strong> Android &amp; Web</span>
+                        <span class="mode-chip"><strong>Nightmare</strong> Mode</span>
+                        <span class="mode-chip"><strong>Endless</strong> Waves</span>
+                        <span class="mode-chip"><strong>Android &amp; Web</strong></span>
                     </div>
                 </div>
 
                 <div class="hero-art">
+                    <div class="hero-emblem-wrap">
+                        <img src="assets/hero_logo.png" alt="DreamHunter emblem" class="hero-emblem">
+                    </div>
                     <div class="dorm-showcase">
                         <img src="assets/game/dorm.png" alt="Haunted Dorm pixel-art building with glowing purple runes" class="dorm-img pixel">
-                        <img src="assets/game/dream_orb-64x64.png" alt="Dream Relic Orb pickup" class="orb-float pixel">
+                        <img src="assets/game/dream_orb-64x64.png" alt="Dream Orb pixel-art relic" class="orb-float pixel">
                     </div>
-                    <div class="art-caption">
-                        <span>BUILD <b>v1.0.7</b> • SPLIT-ABI READY</span>
-                        <span>60 FPS FLAME ENGINE</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="band" id="captures">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="section-kicker">Gameplay</div>
+                        <h2>Inside the Dorm</h2>
                     </div>
+                    <p class="section-note">Dash for an empty room before lights out, seal the door, and hold off the night. Select any screen to inspect.</p>
+                </div>
+
+                <div class="shots-grid">
+                    <figure class="shot-frame" data-full="assets/ss2.jpg">
+                        <img src="assets/ss2.jpg" alt="DreamHunter hallway scramble to claim an empty dorm room" loading="lazy">
+                        <figcaption>01 / Claim a Dorm Room</figcaption>
+                    </figure>
+                    <figure class="shot-frame" data-full="assets/ss3.jpg">
+                        <img src="assets/ss3.jpg" alt="DreamHunter monster attacking a locked dorm door at night" loading="lazy">
+                        <figcaption>02 / Hold the Locked Door</figcaption>
+                    </figure>
+                    <figure class="shot-frame" data-full="assets/ss1.jpg">
+                        <img src="assets/ss1.jpg" alt="DreamHunter Blood Moon lobby and live update screen" loading="lazy">
+                        <figcaption>03 / Blood Moon Lobby</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -823,11 +161,11 @@
             <div class="wrap">
                 <div class="section-head">
                     <div>
-                        <div class="section-kicker">Room Architecture</div>
-                        <h2>Build Synergistic Defenses</h2>
+                        <div class="section-kicker">Room Defenses</div>
+                        <h2>Fortify Your Room</h2>
                     </div>
                     <p class="section-note">
-                        Combine chill, reflection, lifesteal, and turret overclocking inside limited dorm slots to counter Phantom Stalkers, Dread Juggernauts, and EMP-pulsing Null Phantasms.
+                        Fill limited room slots with frost, shock, overdrive, and vampiric relics to hold the door until dawn.
                     </p>
                 </div>
 
@@ -839,10 +177,10 @@
                             </div>
                             <div>
                                 <h3 class="unit-name">Cryo Coil</h3>
-                                <div class="unit-role">Crowd Control</div>
+                                <div class="unit-role">Frost Control</div>
                             </div>
                         </div>
-                        <p class="unit-desc">Pulses freezing waves that slow monster movement by up to 45% and reduce attack speed by 40%.</p>
+                        <p class="unit-desc">Sends out freezing waves that slow advancing nightmares at the gate.</p>
                     </article>
 
                     <article class="unit-card">
@@ -855,7 +193,7 @@
                                 <div class="unit-role">Door Counter</div>
                             </div>
                         </div>
-                        <p class="unit-desc">Electrifies your dorm door, reflecting up to 75% damage plus flat shock bursts back at attackers.</p>
+                        <p class="unit-desc">Electrifies your dorm door to jolt attackers back on every strike.</p>
                     </article>
 
                     <article class="unit-card">
@@ -865,10 +203,10 @@
                             </div>
                             <div>
                                 <h3 class="unit-name">Overclock Beacon</h3>
-                                <div class="unit-role">Room Amplifier</div>
+                                <div class="unit-role">Turret Boost</div>
                             </div>
                         </div>
-                        <p class="unit-desc">Boosts fire rate up to +55% and crit chance up to +20% for every Sentry Turret in your room.</p>
+                        <p class="unit-desc">Surges nearby turrets to fire faster and land heavier hits.</p>
                     </article>
 
                     <article class="unit-card">
@@ -878,10 +216,10 @@
                             </div>
                             <div>
                                 <h3 class="unit-name">Siphon Spire</h3>
-                                <div class="unit-role">Vampiric Sustain</div>
+                                <div class="unit-role">Life Drain</div>
                             </div>
                         </div>
-                        <p class="unit-desc">Fires crimson beams that deal steady damage while siphoning up to 6% door HP back on every hit.</p>
+                        <p class="unit-desc">Strikes intruders with crimson beams while restoring your door.</p>
                     </article>
 
                     <article class="unit-card">
@@ -891,10 +229,10 @@
                             </div>
                             <div>
                                 <h3 class="unit-name">Sub-Zero Fridge</h3>
-                                <div class="unit-role">Frost Barrier</div>
+                                <div class="unit-role">Ice Barrier</div>
                             </div>
                         </div>
-                        <p class="unit-desc">Coats your dorm entrance in solid ice, adding a second shield layer equal to your door's max HP.</p>
+                        <p class="unit-desc">Coats your entrance in solid frost for an extra layer of protection.</p>
                     </article>
                 </div>
             </div>
@@ -903,10 +241,10 @@
         <section class="band" id="hunters">
             <div class="wrap split-band">
                 <div>
-                    <div class="section-head" style="margin-bottom: 20px;">
+                    <div class="section-head">
                         <div>
                             <div class="section-kicker">Playable Roster</div>
-                            <h2>Hunters With Real Passives</h2>
+                            <h2>Choose Your Hunter</h2>
                         </div>
                     </div>
 
@@ -917,8 +255,8 @@
                             </div>
                             <div class="hunter-meta">
                                 <h3>Max</h3>
-                                <span>TACTICAL ENGINEER</span>
-                                <p>15% cheaper turret builds and upgrades plus +10% base critical strike chance.</p>
+                                <span>ENGINEER</span>
+                                <p>Builds and upgrades room turrets swiftly with sharp offensive precision.</p>
                             </div>
                         </div>
 
@@ -929,7 +267,7 @@
                             <div class="hunter-meta">
                                 <h3>Nun</h3>
                                 <span>SANCTUARY KEEPER</span>
-                                <p>+25% Door Max HP, 25% faster repair cooldown, and double passive door healing.</p>
+                                <p>Reinforces the dorm door and mends damage steadily through the night.</p>
                             </div>
                         </div>
 
@@ -940,7 +278,7 @@
                             <div class="hunter-meta">
                                 <h3>Jack</h3>
                                 <span>RUSH GAMBLER</span>
-                                <p>+20% hallway sprint speed to grab Dream Orbs, +25% bed coin income, and stronger Taunt surges.</p>
+                                <p>Sprints faster down dark hallways and pulls extra coin from every rest.</p>
                             </div>
                         </div>
                     </div>
@@ -950,50 +288,27 @@
                     <img src="assets/game/shop_stall.png" alt="DreamHunter Night Market pixel-art stall" class="pixel" loading="lazy">
                     <h3>The Night Market</h3>
                     <p>
-                        Spend Dream Coins earned from matches and Win Streaks on permanent Gear upgrades (Reinforced Hinges, Lucky Charm, Quick Wrench) and armable Boosts before entering the dorm.
+                        Spend Dream Coins earned from matches on permanent gear and tactical boosts before entering the dorm.
                     </p>
                 </aside>
             </div>
         </section>
-
-        <section class="band" id="captures">
-            <div class="wrap">
-                <div class="section-head">
-                    <div>
-                        <div class="section-kicker">In-Match Preview</div>
-                        <h2>Field Captures</h2>
-                    </div>
-                    <p class="section-note">Tap any capture to inspect full size. Play immediately in your browser with zero install.</p>
-                </div>
-
-                <div class="shots-grid">
-                    <figure class="shot-frame" data-full="assets/ss1.jpg">
-                        <img src="assets/ss1.jpg" alt="DreamHunter dorm room defense gameplay screenshot" loading="lazy">
-                        <figcaption>01 / Dorm Room Fortification</figcaption>
-                    </figure>
-                    <figure class="shot-frame" data-full="assets/ss2.jpg">
-                        <img src="assets/ss2.jpg" alt="DreamHunter turret combat and monster raid screenshot" loading="lazy">
-                        <figcaption>02 / Nightmare Raid Combat</figcaption>
-                    </figure>
-                    <figure class="shot-frame" data-full="assets/ss3.jpg">
-                        <img src="assets/ss3.jpg" alt="DreamHunter dashboard and progression screenshot" loading="lazy">
-                        <figcaption>03 / Progression &amp; Loadout</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <footer>
-        <div class="wrap footer-row">
-            <span>RymeCo • DreamHunter (Developed by Royette Andrei C. Telar)</span>
-            <div class="footer-links">
-                <a href="downloads.html">Downloads</a>
-                <a href="demo/">Play Online</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="account-deletion.html">Account Deletion</a>
-                <a href="mailto:ractenopen@gmail.com">Contact</a>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">&copy; 2026 RymeCo</div>
+                <nav class="footer-links" aria-label="Footer Navigation">
+                    <a href="https://rymeco.pages.dev/">RymeCo</a>
+                    <a href="downloads.html">Downloads</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="account-deletion.html">Account Deletion</a>
+                </nav>
             </div>
+            <p class="footer-license">
+                <a href="LICENSE">PolyForm Noncommercial 1.0.0</a> &mdash; Free for non-commercial use. For commercial or monetized use, contact <a href="mailto:ractenopen@gmail.com">ractenopen@gmail.com</a>.
+            </p>
         </div>
     </footer>
 
@@ -1004,7 +319,6 @@
 
     <script>
         (function () {
-            // Mobile navigation toggle
             const toggle = document.getElementById('menu-toggle');
             const nav = document.getElementById('main-nav');
             if (toggle && nav) {
@@ -1020,7 +334,6 @@
                 });
             }
 
-            // Lightbox for screenshots
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
             const lightboxClose = document.getElementById('lightbox-close');
@@ -1046,15 +359,9 @@
                 if (e.key === 'Escape') closeLightbox();
             });
 
-            // OS & Architecture auto-detection for compact split-ABI APK downloads
             const RELEASE_API = 'https://api.github.com/repos/RymeCo/DreamHunter/releases/latest';
             const CACHE_KEY = 'dh_latest_release_cache_v1';
             const CACHE_TTL_MS = 10 * 60 * 1000;
-
-            function formatSize(bytes) {
-                if (!bytes || typeof bytes !== 'number' || bytes <= 0) return '';
-                return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-            }
 
             async function detectEnvironment() {
                 const ua = navigator.userAgent || '';
@@ -1078,18 +385,14 @@
                     } else if (/armv7|armeabi|armhf/i.test(ua) || /armv7/i.test(plat) || (hintArch === 'arm' && hintBitness === '32')) {
                         abi = 'armeabi-v7a';
                     }
-                    return { os: 'android', abi: abi, label: 'Android (' + abi + ')' };
+                    return { os: 'android', abi: abi };
                 }
 
                 if (/iPhone|iPad|iPod/i.test(ua) || /iPhone|iPad|iPod/i.test(plat) || (/Macintosh/i.test(ua) && touchPoints > 1) || hintPlatform === 'ios') {
-                    return { os: 'ios', abi: null, label: 'iOS / iPadOS' };
+                    return { os: 'ios', abi: null };
                 }
 
-                let desktopLabel = 'Desktop Browser';
-                if (/Win/i.test(plat) || /Windows/i.test(ua) || hintPlatform === 'windows') desktopLabel = 'Windows';
-                else if (/Mac/i.test(plat) || /Macintosh/i.test(ua) || hintPlatform === 'macos') desktopLabel = 'macOS';
-                else if (/Linux/i.test(plat) || /Linux/i.test(ua) || hintPlatform === 'linux') desktopLabel = 'Linux';
-                return { os: 'desktop', abi: null, label: desktopLabel };
+                return { os: 'desktop', abi: null };
             }
 
             async function getCachedRelease() {
@@ -1115,8 +418,7 @@
                 try {
                     const res = await fetch(path, { method: 'HEAD' });
                     if (!res.ok) return null;
-                    const len = res.headers.get('content-length');
-                    return { url: path, size: len ? parseInt(len, 10) : null };
+                    return { url: path };
                 } catch (_) { return null; }
             }
 
@@ -1125,7 +427,7 @@
                 const match = releaseData.assets.find(function (a) {
                     return a && typeof a.name === 'string' && a.name.toLowerCase() === filename.toLowerCase();
                 });
-                return (match && match.browser_download_url) ? { url: match.browser_download_url, size: match.size || null } : null;
+                return (match && match.browser_download_url) ? { url: match.browser_download_url } : null;
             }
 
             async function resolveAsset(filename, releaseData) {
@@ -1133,9 +435,9 @@
                 if (ghAsset) return ghAsset;
                 const localPath = 'downloads/' + filename;
                 const localHead = await headAsset(localPath);
-                if (localHead) return { url: localPath, size: localHead.size };
+                if (localHead) return localHead;
                 if (filename === 'dreamhunter-release.apk') {
-                    return { url: 'https://rymeco.github.io/DreamHunter/downloads/' + filename, size: null };
+                    return { url: 'https://rymeco.github.io/DreamHunter/downloads/' + filename };
                 }
                 return null;
             }
@@ -1144,40 +446,30 @@
                 const env = await detectEnvironment();
                 const primary = document.getElementById('hero-primary-cta');
                 const secondary = document.getElementById('hero-secondary-cta');
-                const note = document.getElementById('device-detect-note');
-                const releaseData = await getCachedRelease();
 
                 if (env.os === 'android') {
+                    const releaseData = await getCachedRelease();
                     const splitFile = 'dreamhunter-' + env.abi + '-release.apk';
                     const splitInfo = await resolveAsset(splitFile, releaseData);
                     const universalInfo = await resolveAsset('dreamhunter-release.apk', releaseData);
                     const chosen = splitInfo || universalInfo;
-                    if (primary && chosen) {
-                        primary.href = chosen.url;
-                        const sz = formatSize(chosen.size);
-                        primary.textContent = 'Download APK (' + (splitInfo ? env.abi : 'Universal') + (sz ? ' • ' + sz : '') + ')';
-                    } else if (primary) {
-                        primary.href = 'downloads.html';
-                        primary.textContent = 'Download Android APK';
+
+                    if (primary) {
+                        primary.href = chosen ? chosen.url : 'downloads.html';
+                        primary.textContent = 'Download for Android';
                     }
                     if (secondary) {
                         secondary.href = 'demo/';
-                        secondary.textContent = 'Play In Browser';
-                    }
-                    if (note) {
-                        note.textContent = 'Detected ' + env.label + ' — matched lightweight ' + (splitInfo ? env.abi + ' build' : 'universal APK') + '.';
+                        secondary.textContent = 'Play in Browser';
                     }
                 } else {
                     if (primary) {
                         primary.href = 'demo/';
-                        primary.textContent = 'Play In Browser Now';
+                        primary.textContent = 'Play in Browser';
                     }
                     if (secondary) {
                         secondary.href = 'downloads.html';
-                        secondary.textContent = env.os === 'ios' ? 'Mobile & IPA Builds' : 'Download Android APK';
-                    }
-                    if (note) {
-                        note.textContent = 'Detected ' + env.label + ' — instant browser play recommended (no install required).';
+                        secondary.textContent = env.os === 'ios' ? 'Downloads' : 'Download for Android';
                     }
                 }
             }
