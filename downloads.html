@@ -5,19 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Downloads | DreamHunter</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #7c4dff;
             --primary-rgb: 124, 77, 255;
+            --accent: #00e5ff;
+            --accent-rgb: 0, 229, 255;
             --bg: #0d0d0d;
             --text: #ffffff;
-            --text-dim: rgba(255, 255, 255, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-dim: rgba(255, 255, 255, 0.65);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
         }
         * { box-sizing: border-box; }
         body {
             background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(var(--primary-rgb), 0.16) 0%, transparent 55%),
+                radial-gradient(circle at 80% 35%, rgba(var(--accent-rgb), 0.08) 0%, transparent 45%);
             color: var(--text);
             font-family: 'Quicksand', sans-serif;
             margin: 0;
@@ -29,14 +37,14 @@
         }
         .top-nav {
             width: 100%;
-            max-width: 900px;
+            max-width: 960px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 16px;
             flex-wrap: wrap;
             padding-bottom: 20px;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
             border-bottom: 1px solid var(--glass-border);
         }
         .top-nav a {
@@ -58,19 +66,226 @@
         main {
             flex: 1;
             width: 100%;
+            max-width: 960px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
-        h1 { margin-bottom: 32px; color: var(--text); text-transform: uppercase; letter-spacing: 4px; font-weight: 900; }
-        .download-list { list-style: none; padding: 0; margin: 0 0 48px; width: 100%; max-width: 420px; }
-        .download-list li { margin-bottom: 12px; border: 1px solid var(--glass-border); border-radius: 8px; transition: 0.3s; background: rgba(20,20,20,0.4); }
-        .download-list li:hover { border-color: var(--primary); background: rgba(124, 77, 255, 0.1); transform: translateY(-2px); }
-        .download-list a { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 1px; }
+        .hero-logo {
+            width: 120px;
+            filter: drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.6));
+            margin-bottom: 16px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 900;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+        }
+        .subtitle {
+            margin: 0 0 32px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* --- RECOMMENDED LIQUID GLASS HERO CARD --- */
+        .recommended-card {
+            width: 100%;
+            max-width: 720px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(var(--primary-rgb), 0.12));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(var(--accent-rgb), 0.4);
+            border-radius: 20px;
+            padding: 26px 28px;
+            margin-bottom: 40px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 32px rgba(var(--primary-rgb), 0.16);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .rec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .rec-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+        .rec-chip {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(var(--accent-rgb), 0.12);
+            border: 1px solid rgba(var(--accent-rgb), 0.4);
+            color: var(--accent);
+        }
+        .rec-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .rec-info h2 {
+            margin: 0 0 6px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+        .rec-info p {
+            margin: 0;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            line-height: 1.45;
+            max-width: 420px;
+        }
+        .rec-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 12px;
+            background: rgba(var(--accent-rgb), 0.18);
+            border: 1.5px solid rgba(var(--accent-rgb), 0.7);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.82rem;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.22);
+        }
+        .btn-primary:hover {
+            background: rgba(var(--accent-rgb), 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.4);
+        }
+        .btn-secondary-link {
+            color: var(--text-dim);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-decoration: underline;
+            letter-spacing: 0.5px;
+        }
+        .btn-secondary-link:hover {
+            color: var(--text);
+        }
+
+        /* --- ALL BUILDS & ARCHITECTURES GRID --- */
+        .section-heading {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--text-dim);
+        }
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+        .builds-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 44px;
+        }
+        .build-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 18px 18px 16px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: all 0.25s ease;
+        }
+        .build-card:hover {
+            border-color: rgba(var(--primary-rgb), 0.65);
+            background: rgba(var(--primary-rgb), 0.1);
+            transform: translateY(-3px);
+        }
+        .build-card.is-match {
+            border-color: rgba(var(--accent-rgb), 0.55);
+            background: rgba(var(--accent-rgb), 0.07);
+        }
+        .build-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .build-title {
+            font-size: 0.95rem;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+        .build-tag {
+            font-size: 0.62rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            white-space: nowrap;
+        }
+        .build-desc {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+            margin-top: 4px;
+        }
+        .build-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #c4b0ff;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
 
         .support-note {
             text-align: center;
-            max-width: 460px;
+            max-width: 520px;
             color: var(--text-dim);
             font-size: 0.85rem;
             line-height: 1.6;
@@ -82,7 +297,7 @@
 
         footer {
             width: 100%;
-            max-width: 900px;
+            max-width: 960px;
             margin-top: 48px;
             padding-top: 24px;
             border-top: 1px solid var(--glass-border);
@@ -108,6 +323,15 @@
             font-size: 0.7rem;
         }
         .footer-links a:hover { color: var(--primary); }
+
+        @media (max-width: 820px) {
+            .builds-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .builds-grid { grid-template-columns: 1fr; }
+            .rec-actions { align-items: stretch; width: 100%; }
+            .btn-primary { width: 100%; }
+        }
     </style>
 </head>
 <body>
@@ -123,14 +347,114 @@
     </nav>
 
     <main>
-        <img src="assets/hero_logo.png" alt="DreamHunter Logo" style="width: 140px; filter: drop-shadow(0 0 20px rgba(var(--primary-rgb), 0.6)); margin-bottom: 24px;">
+        <img src="assets/hero_logo.png" alt="DreamHunter Logo" class="hero-logo">
         <h1>Downloads</h1>
+        <p class="subtitle">Release <span id="release-version-label">v1.0.7</span> | Compact Split-ABI packages &amp; instant Web App</p>
 
-        <ul class="download-list">
-            <li><a href="downloads/dreamhunter-release.apk">Android APK <span>v1.0.6</span></a></li>
-            <li><a href="downloads/dreamhunter-release.ipa">iOS IPA (Unsigned) <span>v1.0.6</span></a></li>
-            <li><a href="demo/" style="color: var(--primary);">Play Web Version <span>Launch -&gt;</span></a></li>
-        </ul>
+        <section class="recommended-card" aria-label="Recommended build for your device">
+            <div class="rec-header">
+                <span class="rec-eyebrow">Recommended for Your Device</span>
+                <span id="rec-device-chip" class="rec-chip">Detecting OS &amp; Architecture...</span>
+            </div>
+            <div class="rec-body">
+                <div class="rec-info">
+                    <h2 id="rec-title">DreamHunter</h2>
+                    <p id="rec-desc">Checking optimal package availability for your platform.</p>
+                </div>
+                <div class="rec-actions">
+                    <a id="rec-primary-cta" href="downloads/dreamhunter-release.apk" class="btn-primary">Download Now</a>
+                    <a id="rec-secondary-cta" href="demo/" class="btn-secondary-link">Or launch Web App in browser</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-heading">All Builds &amp; Architectures</div>
+
+        <section class="builds-grid" aria-label="All builds and architectures">
+            <a id="build-arm64" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-arm64-v8a-release.apk">
+                <div>
+                    <div class="build-top">
+                        <div class="build-title">ARM64-v8a APK</div>
+                        <span class="build-tag">Android 64-bit</span>
+                    </div>
+                    <div class="build-desc">Compact native build for modern Android phones and tablets.</div>
+                </div>
+                <div class="build-foot">
+                    <span class="build-status">v1.0.7 | Checking...</span>
+                    <span>Download -&gt;</span>
+                </div>
+            </a>
+
+            <a id="build-armv7" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-armeabi-v7a-release.apk">
+                <div>
+                    <div class="build-top">
+                        <div class="build-title">ARMv7 APK</div>
+                        <span class="build-tag">Android 32-bit</span>
+                    </div>
+                    <div class="build-desc">Compact native build for legacy 32-bit ARM Android devices.</div>
+                </div>
+                <div class="build-foot">
+                    <span class="build-status">v1.0.7 | Checking...</span>
+                    <span>Download -&gt;</span>
+                </div>
+            </a>
+
+            <a id="build-x86_64" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-x86_64-release.apk">
+                <div>
+                    <div class="build-top">
+                        <div class="build-title">x86_64 APK</div>
+                        <span class="build-tag">Emulators / PC</span>
+                    </div>
+                    <div class="build-desc">Native x86_64 APK for Android emulators and Chromebooks.</div>
+                </div>
+                <div class="build-foot">
+                    <span class="build-status">v1.0.7 | Checking...</span>
+                    <span>Download -&gt;</span>
+                </div>
+            </a>
+
+            <a id="build-universal" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-release.apk">
+                <div>
+                    <div class="build-top">
+                        <div class="build-title">Universal APK</div>
+                        <span class="build-tag">All ABIs</span>
+                    </div>
+                    <div class="build-desc">All-in-one Android package supporting every CPU architecture.</div>
+                </div>
+                <div class="build-foot">
+                    <span class="build-status">v1.0.7 | Universal</span>
+                    <span>Download -&gt;</span>
+                </div>
+            </a>
+
+            <a id="build-ios" href="downloads/dreamhunter-release.ipa" class="build-card" data-file="dreamhunter-release.ipa">
+                <div>
+                    <div class="build-top">
+                        <div class="build-title">iOS IPA</div>
+                        <span class="build-tag">Unsigned</span>
+                    </div>
+                    <div class="build-desc">Unsigned iOS archive for AltStore / Sideloadly installation.</div>
+                </div>
+                <div class="build-foot">
+                    <span class="build-status">v1.0.7 | Checking...</span>
+                    <span>Download -&gt;</span>
+                </div>
+            </a>
+
+            <a id="build-web" href="demo/" class="build-card">
+                <div>
+                    <div class="build-top">
+                        <div class="build-title">Web App</div>
+                        <span class="build-tag">Instant Play</span>
+                    </div>
+                    <div class="build-desc">Zero-install browser build for iOS, macOS, Windows, and Linux.</div>
+                </div>
+                <div class="build-foot">
+                    <span class="build-status">v1.0.7 | Live</span>
+                    <span>Launch -&gt;</span>
+                </div>
+            </a>
+        </section>
 
         <div class="support-note">
             DreamHunter is actively supported on Android, iOS, and Web. Review our
@@ -148,5 +472,295 @@
             <a href="mailto:ractenopen@gmail.com">Contact</a>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const RELEASE_API = 'https://api.github.com/repos/RymeCo/DreamHunter/releases/latest';
+            const RELEASES_FALLBACK = 'https://github.com/RymeCo/DreamHunter/releases/latest';
+            const CACHE_KEY = 'dh_latest_release_cache_v1';
+            const CACHE_TTL_MS = 10 * 60 * 1000;
+
+            function formatSize(bytes) {
+                if (!bytes || typeof bytes !== 'number' || bytes <= 0) return '';
+                return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+            }
+
+            async function detectEnvironment() {
+                const ua = navigator.userAgent || '';
+                const plat = navigator.platform || '';
+                const touchPoints = navigator.maxTouchPoints || 0;
+                let hintArch = '';
+                let hintBitness = '';
+                let hintPlatform = '';
+
+                if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+                    try {
+                        const hints = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'platform']);
+                        hintArch = (hints.architecture || '').toLowerCase();
+                        hintBitness = (hints.bitness || '').toLowerCase();
+                        hintPlatform = (hints.platform || '').toLowerCase();
+                    } catch (_) {}
+                }
+
+                const isAndroid = /android/i.test(ua) || hintPlatform === 'android';
+                if (isAndroid) {
+                    let abi = 'arm64-v8a';
+                    if (/x86_64|x64|amd64/i.test(ua) || /x86_64|amd64/i.test(plat) || (hintArch === 'x86' && hintBitness === '64')) {
+                        abi = 'x86_64';
+                    } else if (/armv7|armeabi|armhf/i.test(ua) || /armv7/i.test(plat) || (hintArch === 'arm' && hintBitness === '32')) {
+                        abi = 'armeabi-v7a';
+                    }
+                    return { os: 'android', abi: abi, label: 'ANDROID | ' + abi.toUpperCase() };
+                }
+
+                const isIOS = /iPhone|iPad|iPod/i.test(ua) || /iPhone|iPad|iPod/i.test(plat) ||
+                    (/Macintosh/i.test(ua) && touchPoints > 1) || hintPlatform === 'ios';
+                if (isIOS) {
+                    return { os: 'ios', abi: null, label: 'iOS / iPadOS' };
+                }
+
+                let desktopLabel = 'DESKTOP BROWSER';
+                if (/Win/i.test(plat) || /Windows/i.test(ua) || hintPlatform === 'windows') {
+                    desktopLabel = 'WINDOWS | WEB APP';
+                } else if (/Mac/i.test(plat) || /Macintosh/i.test(ua) || hintPlatform === 'macos') {
+                    desktopLabel = 'MACOS | WEB APP';
+                } else if (/Linux/i.test(plat) || /Linux/i.test(ua) || hintPlatform === 'linux') {
+                    desktopLabel = 'LINUX | WEB APP';
+                }
+                return { os: 'desktop', abi: null, label: desktopLabel };
+            }
+
+            async function getCachedRelease() {
+                try {
+                    const cached = sessionStorage.getItem(CACHE_KEY);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (parsed && parsed.timestamp && (Date.now() - parsed.timestamp) < CACHE_TTL_MS) {
+                            return parsed.data;
+                        }
+                    }
+                } catch (_) {}
+
+                try {
+                    const res = await fetch(RELEASE_API, { headers: { 'Accept': 'application/vnd.github+json' } });
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: data }));
+                    } catch (_) {}
+                    return data;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            async function headAsset(path) {
+                try {
+                    const res = await fetch(path, { method: 'HEAD' });
+                    if (!res.ok) return null;
+                    const len = res.headers.get('content-length');
+                    return { url: path, size: len ? parseInt(len, 10) : null };
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function findReleaseAsset(releaseData, filename) {
+                if (!releaseData || !Array.isArray(releaseData.assets)) return null;
+                const match = releaseData.assets.find(function (a) {
+                    return a && typeof a.name === 'string' && a.name.toLowerCase() === filename.toLowerCase();
+                });
+                if (!match || !match.browser_download_url) return null;
+                return { url: match.browser_download_url, size: match.size || null };
+            }
+
+            async function resolveAsset(filename, releaseData) {
+                const localPath = 'downloads/' + filename;
+                const localHead = await headAsset(localPath);
+                const ghAsset = findReleaseAsset(releaseData, filename);
+                if (localHead) {
+                    return {
+                        url: localPath,
+                        size: localHead.size || (ghAsset ? ghAsset.size : null)
+                    };
+                }
+                if (ghAsset) {
+                    return ghAsset;
+                }
+                return null;
+            }
+
+            async function init() {
+                const versionEl = document.getElementById('release-version-label');
+                const version = (versionEl && versionEl.textContent.trim()) || 'latest';
+                const env = await detectEnvironment();
+                const releaseData = await getCachedRelease();
+                const releasesPageUrl = (releaseData && releaseData.html_url) || RELEASES_FALLBACK;
+
+                const chipEl = document.getElementById('rec-device-chip');
+                const titleEl = document.getElementById('rec-title');
+                const descEl = document.getElementById('rec-desc');
+                const primaryCta = document.getElementById('rec-primary-cta');
+                const secondaryCta = document.getElementById('rec-secondary-cta');
+
+                if (chipEl) chipEl.textContent = env.label;
+
+                const resolvedMap = {};
+                const assetFiles = [
+                    'dreamhunter-arm64-v8a-release.apk',
+                    'dreamhunter-armeabi-v7a-release.apk',
+                    'dreamhunter-x86_64-release.apk',
+                    'dreamhunter-release.apk',
+                    'dreamhunter-release.ipa'
+                ];
+
+                await Promise.all(assetFiles.map(async function (file) {
+                    resolvedMap[file] = await resolveAsset(file, releaseData);
+                }));
+
+                const universal = resolvedMap['dreamhunter-release.apk'];
+                const universalSizeText = universal ? formatSize(universal.size) : '';
+
+                // Wire all build cards safely so none ever 404
+                const cardPairs = [
+                    { id: 'build-arm64', file: 'dreamhunter-arm64-v8a-release.apk', abi: 'arm64-v8a' },
+                    { id: 'build-armv7', file: 'dreamhunter-armeabi-v7a-release.apk', abi: 'armeabi-v7a' },
+                    { id: 'build-x86_64', file: 'dreamhunter-x86_64-release.apk', abi: 'x86_64' }
+                ];
+
+                cardPairs.forEach(function (entry) {
+                    const el = document.getElementById(entry.id);
+                    if (!el) return;
+                    const statusEl = el.querySelector('.build-status');
+                    const info = resolvedMap[entry.file];
+                    if (env.os === 'android' && env.abi === entry.abi) {
+                        el.classList.add('is-match');
+                    }
+                    if (info) {
+                        el.href = info.url;
+                        const sz = formatSize(info.size);
+                        if (statusEl) statusEl.textContent = version + (sz ? ' | ' + sz : ' | Split APK');
+                    } else if (universal) {
+                        el.href = universal.url;
+                        if (statusEl) statusEl.textContent = version + ' | Universal Fallback';
+                    } else {
+                        el.href = releasesPageUrl;
+                        if (statusEl) statusEl.textContent = version + ' | GitHub Releases';
+                    }
+                });
+
+                const uniEl = document.getElementById('build-universal');
+                if (uniEl) {
+                    const statusEl = uniEl.querySelector('.build-status');
+                    if (universal) {
+                        uniEl.href = universal.url;
+                        if (statusEl) statusEl.textContent = version + (universalSizeText ? ' | ' + universalSizeText : ' | Universal');
+                    } else {
+                        uniEl.href = releasesPageUrl;
+                        if (statusEl) statusEl.textContent = version + ' | GitHub Releases';
+                    }
+                }
+
+                const iosEl = document.getElementById('build-ios');
+                const ipaInfo = resolvedMap['dreamhunter-release.ipa'];
+                if (iosEl) {
+                    const statusEl = iosEl.querySelector('.build-status');
+                    if (ipaInfo) {
+                        iosEl.href = ipaInfo.url;
+                        const sz = formatSize(ipaInfo.size);
+                        if (statusEl) statusEl.textContent = version + (sz ? ' | ' + sz : ' | Unsigned IPA');
+                    } else {
+                        iosEl.href = releasesPageUrl;
+                        if (statusEl) statusEl.textContent = version + ' | Releases Page';
+                    }
+                }
+
+                const webEl = document.getElementById('build-web');
+                if (webEl && env.os !== 'android') {
+                    webEl.classList.add('is-match');
+                }
+
+                // Configure Recommended Card
+                if (env.os === 'android') {
+                    const splitKey = 'dreamhunter-' + env.abi + '-release.apk';
+                    const splitInfo = resolvedMap[splitKey];
+                    if (splitInfo) {
+                        const sz = formatSize(splitInfo.size);
+                        const savings = (universal && universal.size && splitInfo.size && universal.size > splitInfo.size)
+                            ? ' (saves ' + formatSize(universal.size - splitInfo.size) + ' vs Universal)'
+                            : '';
+                        if (titleEl) titleEl.textContent = 'Android ' + env.abi + ' APK';
+                        if (descEl) {
+                            descEl.textContent = 'Designated split-ABI build tailored for your device' +
+                                (sz ? ' | ' + sz : '') + savings + '.';
+                        }
+                        if (primaryCta) {
+                            primaryCta.href = splitInfo.url;
+                            primaryCta.textContent = 'Download ' + env.abi + (sz ? ' (' + sz + ')' : '');
+                        }
+                        if (secondaryCta) {
+                            secondaryCta.href = universal ? universal.url : releasesPageUrl;
+                            secondaryCta.textContent = 'Need all-device compatibility? Get Universal APK';
+                        }
+                    } else if (universal) {
+                        if (titleEl) titleEl.textContent = 'Android APK (' + env.abi + ' Compatible)';
+                        if (descEl) {
+                            descEl.textContent = 'Designated ABI APK (Universal fallback active)' +
+                                (universalSizeText ? ' | ' + universalSizeText : '') + '.';
+                        }
+                        if (primaryCta) {
+                            primaryCta.href = universal.url;
+                            primaryCta.textContent = 'Download APK' + (universalSizeText ? ' (' + universalSizeText + ')' : '');
+                        }
+                        if (secondaryCta) {
+                            secondaryCta.href = 'demo/';
+                            secondaryCta.textContent = 'Or play instantly in your browser';
+                        }
+                    } else {
+                        if (titleEl) titleEl.textContent = 'Android Release (' + env.abi + ')';
+                        if (descEl) descEl.textContent = 'View the latest Android packages on GitHub Releases.';
+                        if (primaryCta) {
+                            primaryCta.href = releasesPageUrl;
+                            primaryCta.textContent = 'Open GitHub Releases';
+                        }
+                    }
+                } else if (env.os === 'ios') {
+                    if (titleEl) titleEl.textContent = 'DreamHunter Web App (Instant Play)';
+                    if (descEl) {
+                        descEl.textContent = 'Play directly in Safari with zero sideloading, or download the unsigned IPA below for AltStore / Sideloadly.';
+                    }
+                    if (primaryCta) {
+                        primaryCta.href = 'demo/';
+                        primaryCta.textContent = 'Launch Web App';
+                    }
+                    if (secondaryCta) {
+                        secondaryCta.href = ipaInfo ? ipaInfo.url : releasesPageUrl;
+                        secondaryCta.textContent = ipaInfo
+                            ? 'Download Unsigned .IPA' + (formatSize(ipaInfo.size) ? ' (' + formatSize(ipaInfo.size) + ')' : '')
+                            : 'Check GitHub Releases for .IPA';
+                    }
+                } else {
+                    if (titleEl) titleEl.textContent = 'DreamHunter Web App (Instant Play)';
+                    if (descEl) {
+                        descEl.textContent = 'Play immediately in your desktop browser with full progression sync, or download an Android / iOS package below.';
+                    }
+                    if (primaryCta) {
+                        primaryCta.href = 'demo/';
+                        primaryCta.textContent = 'Launch Web App';
+                    }
+                    if (secondaryCta) {
+                        secondaryCta.href = universal ? universal.url : releasesPageUrl;
+                        secondaryCta.textContent = 'Or download Universal Android APK';
+                    }
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
 </body>
 </html>

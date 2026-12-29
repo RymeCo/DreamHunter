@@ -238,6 +238,43 @@
             font-weight: 700;
         }
 
+        .platform-card.recommended {
+            background: rgba(var(--primary-rgb), 0.14);
+            border-color: rgba(var(--primary-rgb), 0.65);
+            box-shadow: 0 0 28px rgba(var(--primary-rgb), 0.22);
+        }
+
+        .platform-card.recommended::before {
+            transform: scaleX(1);
+        }
+
+        .rec-badge {
+            display: none;
+            font-size: 0.55rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            background: rgba(var(--primary-rgb), 0.35);
+            border: 1px solid rgba(var(--primary-rgb), 0.7);
+            border-radius: 999px;
+            padding: 2px 8px;
+            margin-bottom: 2px;
+        }
+
+        .platform-card.recommended .rec-badge {
+            display: inline-block;
+        }
+
+        .device-detect-note {
+            margin-top: 14px;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            min-height: 1.1em;
+        }
+
         .disabled {
             opacity: 0.2;
             cursor: not-allowed;
@@ -544,13 +581,24 @@
             .container { padding: 0 16px; }
             header { 
                 flex-direction: row; 
+                flex-wrap: wrap;
                 justify-content: space-between;
+                gap: 8px 12px;
                 padding: 12px 0; 
                 align-items: center;
             }
-            .brand img { height: 40px; }
-            .nav-links { gap: 12px; }
-            .nav-links a { font-size: 0.6rem; letter-spacing: 1px; }
+            .brand img { height: 34px; }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 6px 10px;
+                max-width: 100%;
+            }
+            .nav-links a {
+                font-size: 0.58rem;
+                letter-spacing: 0.8px;
+                white-space: nowrap;
+            }
 
             .platform-grid { grid-template-columns: 1fr; gap: 8px; }
             .gallery-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -594,19 +642,23 @@
             <p>Conquer your dream</p>
 
             <div class="platform-grid">
-                <a href="downloads/dreamhunter-release.apk" class="platform-card">
+                <a href="downloads/dreamhunter-release.apk" id="card-android" class="platform-card" data-version="v1.0.7">
+                    <div class="rec-badge">Recommended</div>
                     <b>Android</b>
-                    <span>v1.0.6 | .APK</span>
+                    <span id="card-android-meta">v1.0.7 | .APK</span>
                 </a>
-                <a href="downloads/dreamhunter-release.ipa" class="platform-card">
+                <a href="downloads/dreamhunter-release.ipa" id="card-ios" class="platform-card" data-version="v1.0.7">
+                    <div class="rec-badge">Recommended</div>
                     <b>iOS</b>
-                    <span>v1.0.6 | .IPA (Unsigned)</span>
+                    <span id="card-ios-meta">v1.0.7 | .IPA (Unsigned)</span>
                 </a>
-                <a href="demo/" class="platform-card">
+                <a href="demo/" id="card-web" class="platform-card">
+                    <div class="rec-badge">Recommended</div>
                     <b>Play Online</b>
-                    <span>Launch Web App</span>
+                    <span id="card-web-meta">Launch Web App</span>
                 </a>
             </div>
+            <div id="device-detect-note" class="device-detect-note"></div>
         </section>
 
         <section class="details-section">
@@ -615,7 +667,7 @@
                     <!-- Slide 1: Compliance -->
                     <div class="slide">
                         <div class="slide-tag">In Compliance</div>
-                        <div class="slide-content">Network Management • Database Management • Algorithm Complexity</div>
+                        <div class="slide-content">Network Management | Database Management | Algorithm Complexity</div>
                     </div>
                     <!-- Slide 2: Foundation -->
                     <div class="slide">
@@ -643,7 +695,7 @@
                     <!-- DUPLICATE FOR INFINITE LOOP -->
                     <div class="slide">
                         <div class="slide-tag">In Compliance</div>
-                        <div class="slide-content">Network Management • Database Management • Algorithm Complexity</div>
+                        <div class="slide-content">Network Management | Database Management | Algorithm Complexity</div>
                     </div>
                 </div>
             </div>
@@ -675,5 +727,194 @@
         </footer>
     </div>
 
+    <script>
+        (function () {
+            const RELEASE_API = 'https://api.github.com/repos/RymeCo/DreamHunter/releases/latest';
+            const RELEASES_FALLBACK = 'https://github.com/RymeCo/DreamHunter/releases/latest';
+            const CACHE_KEY = 'dh_latest_release_cache_v1';
+            const CACHE_TTL_MS = 10 * 60 * 1000;
+
+            function formatSize(bytes) {
+                if (!bytes || typeof bytes !== 'number' || bytes <= 0) return '';
+                return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+            }
+
+            async function detectEnvironment() {
+                const ua = navigator.userAgent || '';
+                const plat = navigator.platform || '';
+                const touchPoints = navigator.maxTouchPoints || 0;
+                let hintArch = '';
+                let hintBitness = '';
+                let hintPlatform = '';
+
+                if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+                    try {
+                        const hints = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'platform']);
+                        hintArch = (hints.architecture || '').toLowerCase();
+                        hintBitness = (hints.bitness || '').toLowerCase();
+                        hintPlatform = (hints.platform || '').toLowerCase();
+                    } catch (_) {}
+                }
+
+                const isAndroid = /android/i.test(ua) || hintPlatform === 'android';
+                if (isAndroid) {
+                    let abi = 'arm64-v8a';
+                    if (/x86_64|x64|amd64/i.test(ua) || /x86_64|amd64/i.test(plat) || (hintArch === 'x86' && hintBitness === '64')) {
+                        abi = 'x86_64';
+                    } else if (/armv7|armeabi|armhf/i.test(ua) || /armv7/i.test(plat) || (hintArch === 'arm' && hintBitness === '32')) {
+                        abi = 'armeabi-v7a';
+                    }
+                    return { os: 'android', abi: abi, label: 'Android (' + abi + ')' };
+                }
+
+                const isIOS = /iPhone|iPad|iPod/i.test(ua) || /iPhone|iPad|iPod/i.test(plat) ||
+                    (/Macintosh/i.test(ua) && touchPoints > 1) || hintPlatform === 'ios';
+                if (isIOS) {
+                    return { os: 'ios', abi: null, label: 'iOS / iPadOS' };
+                }
+
+                let desktopLabel = 'Desktop Browser';
+                if (/Win/i.test(plat) || /Windows/i.test(ua) || hintPlatform === 'windows') {
+                    desktopLabel = 'Windows';
+                } else if (/Mac/i.test(plat) || /Macintosh/i.test(ua) || hintPlatform === 'macos') {
+                    desktopLabel = 'macOS';
+                } else if (/Linux/i.test(plat) || /Linux/i.test(ua) || hintPlatform === 'linux') {
+                    desktopLabel = 'Linux';
+                }
+                return { os: 'desktop', abi: null, label: desktopLabel };
+            }
+
+            async function getCachedRelease() {
+                try {
+                    const cached = sessionStorage.getItem(CACHE_KEY);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (parsed && parsed.timestamp && (Date.now() - parsed.timestamp) < CACHE_TTL_MS) {
+                            return parsed.data;
+                        }
+                    }
+                } catch (_) {}
+
+                try {
+                    const res = await fetch(RELEASE_API, { headers: { 'Accept': 'application/vnd.github+json' } });
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data: data }));
+                    } catch (_) {}
+                    return data;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            async function headAsset(path) {
+                try {
+                    const res = await fetch(path, { method: 'HEAD' });
+                    if (!res.ok) return null;
+                    const len = res.headers.get('content-length');
+                    return { url: path, size: len ? parseInt(len, 10) : null };
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function findReleaseAsset(releaseData, filename) {
+                if (!releaseData || !Array.isArray(releaseData.assets)) return null;
+                const match = releaseData.assets.find(function (a) {
+                    return a && typeof a.name === 'string' && a.name.toLowerCase() === filename.toLowerCase();
+                });
+                if (!match || !match.browser_download_url) return null;
+                return { url: match.browser_download_url, size: match.size || null };
+            }
+
+            async function resolveAsset(filename, releaseData) {
+                const localPath = 'downloads/' + filename;
+                const localHead = await headAsset(localPath);
+                const ghAsset = findReleaseAsset(releaseData, filename);
+                if (localHead) {
+                    return {
+                        url: localPath,
+                        size: localHead.size || (ghAsset ? ghAsset.size : null)
+                    };
+                }
+                if (ghAsset) {
+                    return ghAsset;
+                }
+                return null;
+            }
+
+            async function init() {
+                const env = await detectEnvironment();
+                const androidCard = document.getElementById('card-android');
+                const iosCard = document.getElementById('card-ios');
+                const webCard = document.getElementById('card-web');
+                const androidMeta = document.getElementById('card-android-meta');
+                const iosMeta = document.getElementById('card-ios-meta');
+                const noteEl = document.getElementById('device-detect-note');
+                const version = (androidCard && androidCard.dataset.version) || 'latest';
+
+                if (env.os === 'android' && androidCard) {
+                    androidCard.classList.add('recommended');
+                } else if (webCard) {
+                    webCard.classList.add('recommended');
+                }
+
+                if (noteEl) {
+                    noteEl.textContent = env.os === 'android'
+                        ? 'Detected ' + env.label + ' | Selecting compact build'
+                        : 'Detected ' + env.label + ' | Play Online recommended for instant access';
+                }
+
+                const releaseData = await getCachedRelease();
+                const universalInfo = await resolveAsset('dreamhunter-release.apk', releaseData);
+                const ipaInfo = await resolveAsset('dreamhunter-release.ipa', releaseData);
+
+                if (iosCard && iosMeta) {
+                    if (ipaInfo) {
+                        iosCard.href = ipaInfo.url;
+                        const sz = formatSize(ipaInfo.size);
+                        iosMeta.textContent = version + ' | .IPA' + (sz ? ' (' + sz + ')' : ' (Unsigned)');
+                    } else {
+                        iosCard.href = (releaseData && releaseData.html_url) || RELEASES_FALLBACK;
+                        iosMeta.textContent = version + ' | Releases Page';
+                    }
+                }
+
+                if (env.os === 'android' && androidCard && androidMeta) {
+                    const splitFile = 'dreamhunter-' + env.abi + '-release.apk';
+                    const splitInfo = await resolveAsset(splitFile, releaseData);
+                    if (splitInfo) {
+                        androidCard.href = splitInfo.url;
+                        const sz = formatSize(splitInfo.size);
+                        androidMeta.textContent = version + ' | ' + env.abi + (sz ? ' (' + sz + ')' : '');
+                        if (noteEl) {
+                            noteEl.textContent = 'Detected ' + env.label + ' | Designated compact APK ready' + (sz ? ' (' + sz + ')' : '');
+                        }
+                    } else if (universalInfo) {
+                        androidCard.href = universalInfo.url;
+                        const sz = formatSize(universalInfo.size);
+                        androidMeta.textContent = version + ' | Universal APK' + (sz ? ' (' + sz + ')' : '');
+                        if (noteEl) {
+                            noteEl.textContent = 'Detected ' + env.label + ' | Universal fallback active';
+                        }
+                    } else {
+                        androidCard.href = (releaseData && releaseData.html_url) || RELEASES_FALLBACK;
+                        androidMeta.textContent = version + ' | Releases Page';
+                    }
+                } else if (androidCard && androidMeta && universalInfo) {
+                    const sz = formatSize(universalInfo.size);
+                    androidCard.href = universalInfo.url;
+                    androidMeta.textContent = version + ' | Universal APK' + (sz ? ' (' + sz + ')' : '');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
 </body>
 </html>
