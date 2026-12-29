@@ -314,7 +314,7 @@
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
         <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
-        <img id="lightbox-img" src="" alt="Expanded DreamHunter gameplay capture">
+        <img id="lightbox-img" alt="Expanded DreamHunter gameplay capture">
     </div>
 
     <script>
@@ -348,6 +348,7 @@
             });
             function closeLightbox() {
                 if (lightbox) lightbox.classList.remove('open');
+                if (lightboxImg) lightboxImg.removeAttribute('src');
             }
             if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
             if (lightbox) {
@@ -417,7 +418,8 @@
             async function headAsset(path) {
                 try {
                     const res = await fetch(path, { method: 'HEAD' });
-                    if (!res.ok) return null;
+                    const ct = (res.headers.get('content-type') || '').toLowerCase();
+                    if (!res.ok || ct.includes('text/html')) return null;
                     return { url: path };
                 } catch (_) { return null; }
             }

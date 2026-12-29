@@ -71,7 +71,7 @@
                     </div>
                     <div class="rec-actions">
                         <a id="rec-primary-cta" href="demo/" class="btn btn-primary">Play in Browser</a>
-                        <a id="rec-secondary-cta" href="downloads/dreamhunter-release.apk" class="btn-secondary-link">Download for Android</a>
+                        <a id="rec-secondary-cta" href="https://rymeco.github.io/DreamHunter/downloads/dreamhunter-release.apk" class="btn-secondary-link">Download for Android</a>
                     </div>
                 </div>
             </section>
@@ -83,7 +83,7 @@
                 </summary>
 
                 <div class="builds-grid" aria-label="All builds and device packages">
-                    <a id="build-arm64" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-arm64-v8a-release.apk">
+                    <a id="build-arm64" href="https://rymeco.github.io/DreamHunter/downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-arm64-v8a-release.apk">
                         <div>
                             <div class="build-top">
                                 <div class="build-title">ARM64-v8a APK</div>
@@ -100,7 +100,7 @@
                         </div>
                     </a>
 
-                    <a id="build-armv7" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-armeabi-v7a-release.apk">
+                    <a id="build-armv7" href="https://rymeco.github.io/DreamHunter/downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-armeabi-v7a-release.apk">
                         <div>
                             <div class="build-top">
                                 <div class="build-title">ARMv7 APK</div>
@@ -117,7 +117,7 @@
                         </div>
                     </a>
 
-                    <a id="build-x86_64" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-x86_64-release.apk">
+                    <a id="build-x86_64" href="https://rymeco.github.io/DreamHunter/downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-x86_64-release.apk">
                         <div>
                             <div class="build-top">
                                 <div class="build-title">x86_64 APK</div>
@@ -134,7 +134,7 @@
                         </div>
                     </a>
 
-                    <a id="build-universal" href="downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-release.apk">
+                    <a id="build-universal" href="https://rymeco.github.io/DreamHunter/downloads/dreamhunter-release.apk" class="build-card" data-file="dreamhunter-release.apk">
                         <div>
                             <div class="build-top">
                                 <div class="build-title">Universal APK</div>
@@ -151,7 +151,7 @@
                         </div>
                     </a>
 
-                    <a id="build-ios" href="downloads/dreamhunter-release.ipa" class="build-card" data-file="dreamhunter-release.ipa">
+                    <a id="build-ios" href="https://github.com/RymeCo/DreamHunter/releases/latest" class="build-card" data-file="dreamhunter-release.ipa">
                         <div>
                             <div class="build-top">
                                 <div class="build-title">iOS IPA</div>
@@ -303,7 +303,8 @@
             async function headAsset(path) {
                 try {
                     const res = await fetch(path, { method: 'HEAD' });
-                    if (!res.ok) return null;
+                    const ct = (res.headers.get('content-type') || '').toLowerCase();
+                    if (!res.ok || ct.includes('text/html')) return null;
                     const len = res.headers.get('content-length');
                     return { url: path, size: len ? parseInt(len, 10) : null };
                 } catch (_) {
